@@ -28,6 +28,7 @@ create table if not exists public.clientes (
   como_iniciamos  text,
   onde_estamos    text,
   para_onde_vamos text,
+  estrutura       jsonb not null default '{}'::jsonb,  -- andares do patrimônio: {feitos:{id:data}, nota}
   ativo           boolean not null default true,  -- link da jornada ligado/desligado
   created_at      timestamptz not null default now(),
   updated_at      timestamptz not null default now()
@@ -147,6 +148,7 @@ returns json language sql stable security definer set search_path = public as $$
   select json_build_object(
     'nome', c.nome, 'inicio', c.inicio,
     'como_iniciamos', c.como_iniciamos, 'onde_estamos', c.onde_estamos, 'para_onde_vamos', c.para_onde_vamos,
+    'estrutura', c.estrutura,
     'atualizado_em', c.updated_at,
     'whatsapp', (select g.whatsapp from public.configuracoes g where g.owner_id = c.owner_id),
     'reunioes', coalesce((

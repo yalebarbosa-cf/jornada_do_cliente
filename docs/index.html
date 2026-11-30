@@ -269,6 +269,24 @@
   .acoes-link { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px; align-items: center; }
   button.link { background: none; border: 0; padding: 0 0 2px; cursor: pointer; font: 600 14px var(--body); color: var(--ink); border-bottom: 1.5px solid var(--coin); }
 
+  /* Estrutura do patrimônio (editor) */
+  .andares-ed { display: grid; gap: 10px; }
+  .andar-ed { border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 12px 14px; }
+  .andar-ed.concluido { border-color: color-mix(in srgb, var(--coin) 70%, var(--line)); background: color-mix(in srgb, var(--coin) 8%, #fff); }
+  .andar-ed.atual { box-shadow: inset 3px 0 0 var(--night); }
+  .andar-cab { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; align-items: center; margin-bottom: 6px; }
+  .andar-cab b { display: block; font-size: 15.5px; }
+  .andar-cab span { font-size: 13px; color: var(--ink-soft); }
+  .andar-n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--line); font: italic 500 15px/1 var(--display); color: var(--ink-soft) !important; }
+  .andar-ed.concluido .andar-n { background: var(--coin); border-color: var(--coin); color: var(--night) !important; }
+  .andar-ed.construindo .andar-n { border-color: var(--coin); color: var(--gold) !important; }
+  .andar-st { font-size: 12px !important; font-weight: 600; color: var(--ink) !important; background: var(--paper-2); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .andar-ed.concluido .andar-st { background: var(--coin); color: var(--night) !important; }
+  .crit { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 10px; align-items: center; padding: 6px 0 6px 44px; border-top: 1px dashed var(--line); }
+  .crit .marca { margin: 0; }
+  .crit input[type=date] { padding: 6px 10px; font-size: 14px; }
+  @media (max-width: 720px) { .crit { grid-template-columns: minmax(0, 1fr); padding-left: 0; } }
+
   /* Barra de salvar, modais e avisos */
   .barra { position: fixed; left: var(--lat-w); right: 0; bottom: 0; z-index: 30; background: color-mix(in srgb, var(--card) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
   .barra .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 12px; }
@@ -411,7 +429,7 @@
       }
       const c1 = cli('Mariana Albuquerque', 'Advogada', -95, 3, 597, {
         como_iniciamos: 'Renda familiar de cerca de R$ 22 mil por mês, mas sem saber para onde ia cada parte dela.\n\n- Investimentos espalhados em três bancos\n- Nenhuma reserva para imprevistos',
-        onde_estamos: 'Orçamento organizado e investimento automático todo mês.', para_onde_vamos: 'Reserva completa e proteção da família estruturada até o fim do ciclo.' });
+        onde_estamos: 'Orçamento organizado e investimento automático todo mês.', estrutura: { feitos: { f1: d(-90), f2: d(-60), f3: d(-85), p2: d(-20), c1: d(-60) }, nota: 'Agora vamos completar a reserva de emergência para fechar o andar da Proteção.' }, para_onde_vamos: 'Reserva completa e proteção da família estruturada até o fim do ciclo.' });
       cli('Dra. Renata Figueiredo', 'Médica', -35, 1, 697);
       cli('Paulo e Lívia Sampaio', 'Casal empresário', -150, 5, 797);
       const L = function (o) { return Object.assign({ id: uuid(), whatsapp: '(81) 9' + Math.floor(10000000 + Math.random() * 89999999), email: '', origem: 'Formulário de diagnóstico', profissao: 'Advogada', renda_faixa: 'R$ 15 a 20 mil', momento: 'Fazer o patrimônio crescer', quando_comecar: 'Nas próximas semanas', motivo: '', etapa: 'novo', etapa_desde: agora, diagnostico_em: null, proximo_passo: '', proximo_passo_data: null, valor_proposta: null, motivo_perda: '', cliente_id: null, created_at: agora, updated_at: agora }, o); };
@@ -458,7 +476,7 @@
     const ok = function (r) { if (r.error) throw r.error; return r.data; };
     const vazioNulo = function (o) { const x = {}; Object.keys(o).forEach(function (k) { x[k] = o[k] === '' ? null : o[k]; }); return x; };
     const CAMPOS_LEAD = ['nome', 'whatsapp', 'email', 'origem', 'profissao', 'renda_faixa', 'momento', 'quando_comecar', 'motivo', 'etapa', 'diagnostico_em', 'proximo_passo', 'proximo_passo_data', 'valor_proposta', 'motivo_perda', 'cliente_id'];
-    const CAMPOS_CLI = ['nome', 'email', 'whatsapp', 'profissao', 'inicio', 'valor_mensal', 'situacao', 'observacoes', 'como_iniciamos', 'onde_estamos', 'para_onde_vamos', 'ativo'];
+    const CAMPOS_CLI = ['nome', 'email', 'whatsapp', 'profissao', 'inicio', 'valor_mensal', 'situacao', 'observacoes', 'estrutura', 'como_iniciamos', 'onde_estamos', 'para_onde_vamos', 'ativo'];
     const filtra = function (o, campos) { const x = {}; campos.forEach(function (k) { if (k in o) x[k] = o[k]; }); return vazioNulo(x); };
     const reu = function (r, cid) { return { id: r.id, cliente_id: cid, ordem: r.ordem, data: r.data || null, hora: r.hora || null, tema: r.tema || null, realizada: !!r.realizada, resumo: r.resumo || null, combinados: r.combinados || null }; };
     let uid = null;
@@ -1100,6 +1118,8 @@
     const c0 = S.clientes.find(function (x) { return x.id === id; });
     if (!c0) { app.innerHTML = '<a class="voltar" href="#clientes">' + IC.voltar + 'Clientes</a><p class="erro">Cliente não encontrado.</p>'; return; }
     atual = JSON.parse(JSON.stringify(c0)); removidos = []; mudou = false;
+    if (!atual.estrutura || typeof atual.estrutura !== 'object') atual.estrutura = {};
+    if (!atual.estrutura.feitos) atual.estrutura.feitos = {};
     pintarCliente();
   }
   function campoTexto(nome, rotulo, ajuda, valor) {
@@ -1126,6 +1146,9 @@
       '</div>' +
       '<div class="bloco"><h2>O caminho</h2><p class="sub">Marque cada encontro como realizado e registre o que foi decidido e combinado (um combinado por linha).</p>' +
         '<div id="reunioes"></div><button class="btn ghost small" id="addReuniao" style="margin-top:12px">' + IC.mais + 'Adicionar encontro</button></div>' +
+      '<div class="bloco"><h2>A estrutura do patrimônio</h2><p class="sub">Marque cada critério quando ele for conquistado. A data entra sozinha e você pode ajustar. O cliente vê os andares se completando na página dele.</p>' +
+        '<div id="estrutura"></div>' +
+        '<label class="campo cheio" style="margin-top:16px">Próximo passo na estrutura <small>(uma frase sua, aparece para o cliente)</small><textarea id="notaEst" rows="2" placeholder="Ex.: Agora vamos completar a reserva de emergência para fechar o andar da Proteção.">' + J.esc((c.estrutura && c.estrutura.nota) || '') + '</textarea></label></div>' +
       '<div class="bloco"><h2>Como iniciamos, onde estamos e para onde vamos</h2><p class="sub">Aparece abaixo do caminho. Para fazer tópicos, comece a linha com um traço (-).</p><div class="grade">' +
         campoTexto('como_iniciamos', 'Como iniciamos', '(a situação no início)', c.como_iniciamos) +
         campoTexto('onde_estamos', 'Onde estamos', '(os encontros realizados entram sozinhos)', c.onde_estamos) +
@@ -1144,6 +1167,8 @@
 
     camada.innerHTML = '<div class="barra"><div class="wrap"><span class="info" id="infoSalvar">Tudo salvo</span><button class="btn" id="salvar">Salvar alterações</button></div></div>';
     pintarReunioes();
+    pintarEstrutura();
+    $('notaEst').addEventListener('input', function (e) { atual.estrutura.nota = e.target.value; marcarMudanca(); });
 
     app.querySelectorAll('[data-c]').forEach(function (el) {
       el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', function () { atual[el.dataset.c] = el.value; marcarMudanca(); });
@@ -1169,6 +1194,24 @@
       if (!confirm('Excluir ' + atual.nome + ' e todos os encontros? Isso não pode ser desfeito.')) return;
       try { await api.excluirCliente(atual.id); await api.carregar(); mudou = false; toast('Cliente excluído.'); ir('clientes'); } catch (e) { toast('Erro: ' + (e.message || e)); }
     };
+  }
+  function pintarEstrutura() {
+    const alvo = $('estrutura'); const est = J.lerEstrutura(atual.estrutura); const feitos = atual.estrutura.feitos;
+    alvo.innerHTML = '<div class="andares-ed">' + est.andares.map(function (a, i) {
+      return '<div class="andar-ed ' + a.status + (i === est.atual ? ' atual' : '') + '"><div class="andar-cab"><span class="andar-n">' + (i + 1) + '</span><div><b>' + a.def.nome + '</b><span>' + a.def.sub + '</span></div>' +
+        '<span class="andar-st">' + J.NOME_STATUS[a.status] + (a.status === 'construindo' ? ' · ' + a.feitos + '/' + a.total : '') + '</span></div>' +
+        a.def.criterios.map(function (c) {
+          const d = feitos[c[0]];
+          return '<div class="crit"><label class="marca"><input type="checkbox" data-k="' + c[0] + '"' + (d ? ' checked' : '') + '> ' + c[1] + '</label>' +
+            (d ? '<input type="date" data-kd="' + c[0] + '" value="' + J.esc(d) + '" aria-label="Data: ' + J.esc(c[1]) + '">' : '<span></span>') + '</div>';
+        }).join('') + '</div>';
+    }).join('') + '</div>';
+    alvo.querySelectorAll('[data-k]').forEach(function (cb) {
+      cb.onchange = function () { if (cb.checked) feitos[cb.dataset.k] = J.hojeISO(); else delete feitos[cb.dataset.k]; marcarMudanca(); pintarEstrutura(); };
+    });
+    alvo.querySelectorAll('[data-kd]').forEach(function (inp) {
+      inp.oninput = function () { if (inp.value) { feitos[inp.dataset.kd] = inp.value; marcarMudanca(); } };
+    });
   }
   function pintarReunioes() {
     const alvo = $('reunioes'); const rs = atual.reunioes;

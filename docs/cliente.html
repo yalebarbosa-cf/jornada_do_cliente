@@ -96,6 +96,41 @@
   .vazio { color: var(--ink-soft); font-style: italic; }
   .d-bloco.noite .vazio { color: var(--on-night-soft); }
 
+  /* Estrutura do patrimônio */
+  .estrutura-sec h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.12; margin-top: 16px; }
+  .est-grid { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 32px; align-items: start; }
+  .predio { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 8px; }
+  .andar { position: relative; min-height: 62px; border-radius: 14px; border: 1.5px dashed color-mix(in srgb, var(--gold) 40%, var(--line)); background: var(--card); color: var(--ink-soft); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 18px; cursor: pointer; font: inherit; text-align: left; transition: transform .25s var(--ease), box-shadow .25s; animation: subir .6s var(--ease) both; }
+  .andar:hover { transform: translateY(-2px); }
+  .andar .a-nome { font-family: var(--display); font-size: 19px; color: inherit; }
+  .andar .a-st { font-size: 12.5px; font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
+  .andar.concluido { background: var(--coin); border: 1.5px solid var(--coin); color: var(--night); }
+  .andar.construindo { border: 1.5px solid var(--night); color: var(--on-night); background: linear-gradient(90deg, color-mix(in srgb, var(--coin) 55%, var(--night)) var(--pct), var(--night) var(--pct)); }
+  .andar.sel { box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--night); }
+  .andar .aqui { position: absolute; left: 50%; top: -11px; transform: translateX(-50%); font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; background: var(--paper); color: var(--gold); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--coin); white-space: nowrap; }
+  .chao { width: 104%; max-width: 100%; height: 6px; border-radius: 999px; background: var(--night); margin-top: 2px; }
+  .predio .andar:nth-child(1) { animation-delay: .4s; } .predio .andar:nth-child(2) { animation-delay: .3s; } .predio .andar:nth-child(3) { animation-delay: .2s; } .predio .andar:nth-child(4) { animation-delay: .1s; }
+  @keyframes subir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .est-lado { display: grid; gap: 14px; min-width: 0; }
+  .andar-det { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px 24px; animation: surgir .35s var(--ease) both; }
+  .ad-top { display: flex; align-items: center; gap: 10px; }
+  .ad-n { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  .andar-det h3 { font-size: 26px; margin-top: 8px; }
+  .ad-sub { color: var(--ink-soft); font-size: 15px; margin-top: 2px; }
+  .ad-lista, .est-conq ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+  .ad-lista li, .est-conq li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 15.5px; }
+  .ad-lista small, .est-conq small { display: block; font-size: 12.5px; color: var(--ink-soft); margin-top: 1px; }
+  .ck { width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--gold) 50%, var(--line)); }
+  .ad-lista li.ok .ck, .est-conq .ck { border: 0; background: var(--coin) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1f27' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8.5'/%3E%3C/svg%3E") center / 13px no-repeat; }
+  .ad-lista li:not(.ok) { color: var(--ink-soft); }
+  .est-nota { background: var(--night); color: var(--on-night); border-radius: 18px; padding: 18px 22px; }
+  .est-nota .lbl, .est-conq .lbl { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--coin); }
+  .est-conq .lbl { color: var(--gold); }
+  .est-nota p { margin-top: 6px; font-size: 15.5px; }
+  .est-conq { padding: 4px 4px 0; }
+  @media (max-width: 860px) { .est-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .andar { padding: 0 12px; min-height: 56px; } .andar .a-nome { font-size: 17px; } .andar .a-st { font-size: 11.5px; } }
+
   /* Como iniciamos, onde estamos, para onde vamos */
   .momento { background: var(--night); color: var(--on-night); }
   .momento h2 { color: var(--on-night); }
@@ -187,6 +222,7 @@
       atualizado_em: new Date().toISOString(),
       como_iniciamos: 'Renda familiar de cerca de R$ 22 mil por mês, mas sem saber exatamente para onde ia cada parte dela.\n\n- Investimentos espalhados em três bancos, sem objetivo definido\n- Nenhuma reserva separada para imprevistos\n- Vontade de trocar de apartamento em até 3 anos',
       onde_estamos: 'O orçamento já está organizado por categorias e você passou a investir todo mês, logo depois que a renda entra.',
+      estrutura: { feitos: { f1: '2026-06-10', f2: '2026-07-10', f3: '2026-06-20', p2: '2026-10-28', c1: '2026-07-10' }, nota: 'Agora vamos completar a reserva de emergência para fechar o andar da Proteção.' },
       para_onde_vamos: 'Chegar ao fim deste ciclo com a reserva de emergência completa, a proteção da família estruturada e uma carteira alinhada a cada objetivo.',
       reunioes: [
         { ordem: 1, data: '2026-06-10', tema: 'Orçamento pessoal', realizada: true,
@@ -262,6 +298,8 @@
         '<div id="trilha"></div>' +
       '</div></section>' +
 
+      blocoEstrutura() +
+
       '<section class="momento"><div class="wrap">' +
         '<div class="eyebrow">Onde você está</div>' +
         '<h2>De onde partimos, onde estamos <em>e para onde vamos.</em></h2>' +
@@ -271,6 +309,55 @@
       rodape();
 
     desenhar();
+    ligarEstrutura();
+  }
+
+  // ------------------------------------------------------------
+  // A estrutura do patrimônio
+  // ------------------------------------------------------------
+  let andarSel = -1;
+  function blocoEstrutura() {
+    const est = J.lerEstrutura(dados.estrutura);
+    if (!est.algum && !est.nota) return '';
+    if (andarSel < 0) andarSel = est.atual >= 0 ? est.atual : J.ESTRUTURA.length - 1;
+    const larg = [100, 88, 76, 64, 52];
+    const pred = est.andares.map(function (a, i) {
+      const pct = Math.round(100 * a.feitos / a.total);
+      return { a: a, i: i, html: '<button class="andar ' + a.status + (i === est.atual ? ' atual' : '') + (i === andarSel ? ' sel' : '') + '" data-a="' + i + '" style="width:' + larg[i] + '%;--pct:' + pct + '%" aria-label="' + a.def.nome + ': ' + J.NOME_STATUS[a.status] + '">' +
+        '<span class="a-nome">' + a.def.nome + '</span><span class="a-st">' + (a.status === 'construindo' ? a.feitos + ' de ' + a.total : J.NOME_STATUS[a.status]) + '</span>' +
+        (i === est.atual ? '<span class="aqui">Você está aqui</span>' : '') + '</button>' };
+    }).reverse().map(function (x) { return x.html; }).join('');
+    const ultimas = est.conquistas.slice(0, 4);
+    return '<section class="estrutura-sec"><div class="wrap">' +
+      '<div class="eyebrow">A estrutura do seu patrimônio</div>' +
+      '<h2>Andar por andar, <em>uma base sólida.</em></h2>' +
+      '<p class="dica">Cada andar só se sustenta com o de baixo firme. Toque em um andar para ver o que já foi conquistado.</p>' +
+      '<div class="est-grid"><div class="predio" role="group" aria-label="Andares do patrimônio">' + pred + '<div class="chao"></div></div>' +
+      '<div class="est-lado"><div id="andarDet">' + detalheAndar(est, andarSel) + '</div>' +
+        (est.nota ? '<div class="est-nota"><div class="lbl">Próximo passo</div><p>' + J.esc(est.nota) + '</p></div>' : '') +
+        (ultimas.length ? '<div class="est-conq"><div class="lbl">Conquistas recentes</div><ul>' + ultimas.map(function (c) {
+          return '<li><span class="ck" aria-hidden="true"></span><span>' + J.esc(c.texto) + '<small>' + c.andar + ' · ' + J.fmtCurta(c.data) + '</small></span></li>';
+        }).join('') + '</ul></div>' : '') +
+      '</div></div></div></section>';
+  }
+  function detalheAndar(est, i) {
+    const a = est.andares[i]; const feitos = (dados.estrutura && dados.estrutura.feitos) || {};
+    return '<div class="andar-det"><div class="ad-top"><span class="ad-n">' + (i + 1) + 'º andar</span><span class="pill ' + (a.status === 'concluido' ? 'ok' : a.status === 'construindo' ? 'prox' : '') + '">' + J.NOME_STATUS[a.status] + '</span></div>' +
+      '<h3>' + a.def.nome + '</h3><p class="ad-sub">' + a.def.sub + '</p>' +
+      '<ul class="ad-lista">' + a.def.criterios.map(function (c) {
+        const d = feitos[c[0]];
+        return '<li class="' + (d ? 'ok' : '') + '"><span class="ck" aria-hidden="true"></span><span>' + J.esc(c[1]) + (d ? '<small>Conquistado em ' + J.fmtCurta(d) + '</small>' : '<small>A construir</small>') + '</span></li>';
+      }).join('') + '</ul></div>';
+  }
+  function ligarEstrutura() {
+    document.querySelectorAll('.andar').forEach(function (b) {
+      b.onclick = function () {
+        andarSel = Number(b.dataset.a);
+        const est = J.lerEstrutura(dados.estrutura);
+        document.querySelectorAll('.andar').forEach(function (x) { x.classList.toggle('sel', x === b); });
+        document.getElementById('andarDet').innerHTML = detalheAndar(est, andarSel);
+      };
+    });
   }
 
   function blocoEtapas() {
