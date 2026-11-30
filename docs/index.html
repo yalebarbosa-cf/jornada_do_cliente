@@ -25,6 +25,12 @@
   body.escuro .login-card input:-webkit-autofill { -webkit-text-fill-color: var(--on-night); -webkit-box-shadow: 0 0 0 40px var(--night) inset; caret-color: var(--on-night); }
   body.escuro .erro { color: #E6A08F; }
   body.escuro #avisoDemo { display: none; }
+  .esqueci { background: none; border: 0; padding: 4px 0; font: 600 14px var(--body); color: var(--ink-soft); cursor: pointer; justify-self: center; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--coin); }
+  body.escuro .esqueci { color: var(--on-night-soft); }
+  body.escuro .esqueci:hover { color: var(--on-night); }
+  .login-txt { font-size: 15px; color: var(--ink-soft); }
+  body.escuro .login-txt { color: var(--on-night-soft); }
+  body.escuro .login-txt b { color: var(--on-night); }
   .aviso { background: var(--night); color: var(--on-night); font-size: 14px; padding: 10px 0; }
   .aviso b { color: var(--coin); }
 
@@ -299,6 +305,9 @@
 <script>
 (function () {
   const cfg = window.JORNADA_CONFIG || {};
+  const HASH_INICIAL = location.hash || '';
+  const RECUPERANDO = /type=recovery/.test(HASH_INICIAL);
+  const ERRO_LINK = /error_code=|error=/.test(HASH_INICIAL) ? decodeURIComponent((HASH_INICIAL.match(/error_description=([^&]*)/) || [])[1] || '').replace(/\+/g, ' ') : '';
   const DEMO = new URLSearchParams(location.search).has('demo') || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY || !window.supabase;
   const $ = function (id) { return document.getElementById(id); };
   const app = $('app'), camada = $('camada'), modalEl = $('modal');
@@ -385,6 +394,7 @@
     api = {
       async sessao() { return { email: 'demonstração' }; },
       async entrar() { return null; },
+      async recuperar() {},
       async sair() {},
       async carregar() { const m = ler(); S.leads = copia(m.leads); S.clientes = copia(m.clientes).map(ordenarReunioes); S.config = copia(m.config || {}); },
       async criarLead(l) { const n = Object.assign({ id: uuid(), etapa: 'novo', etapa_desde: new Date().toISOString(), created_at: new Date().toISOString() }, l); ler().leads.push(n); gravar(); return n.id; },
@@ -412,6 +422,11 @@
     let uid = null;
     api = {
       async sessao() { const s = (await sb.auth.getSession()).data.session; uid = s ? s.user.id : null; return s ? { email: s.user.email } : null; },
+      async recuperar(email) {
+        const destino = location.href.split('#')[0].split('?')[0];
+        const r = await sb.auth.resetPasswordForEmail(email, { redirectTo: destino });
+        if (r.error) throw r.error;
+      },
       async entrar(email, senha) { const r = await sb.auth.signInWithPassword({ email: email, password: senha }); return r.error ? 'E-mail ou senha incorretos.' : null; },
       async sair() { await sb.auth.signOut(); },
       async carregar() {
@@ -455,7 +470,9 @@
 
   async function iniciar() {
     const s = await api.sessao().catch(function () { return null; });
-    if (!s) return telaLogin();
+    if (RECUPERANDO && s) return telaNovaSenha();
+    if (HASH_INICIAL.indexOf('access_token') >= 0 || ERRO_LINK) history.replaceState(null, '', location.pathname);
+    if (!s) return telaLogin(ERRO_LINK ? 'Este link de recuperação expirou ou já foi usado. Peça um novo abaixo.' : '');
     $('nav').hidden = false;
     $('topoDir').innerHTML = '<button class="icone" id="bExp" title="Exportar dados" aria-label="Exportar dados">' + IC.baixar + '</button><button class="icone" id="bConfig" title="Configurações" aria-label="Configurações">' + IC.eng + '</button>' +
       (DEMO ? '' : '<button class="icone" id="bSair" title="Sair" aria-label="Sair">' + IC.sair + '</button>');
@@ -499,21 +516,73 @@
     if (a) a.innerHTML = 'Funil' + (n ? '<span class="qt">' + n + '</span>' : '');
   }
 
-  function telaLogin() {
+  function casca(miolo) {
     document.querySelector('.topo').hidden = true;
     document.body.classList.add('escuro');
-    app.innerHTML = '<div class="login"><div class="login-wrap"><img class="login-logo" src="logo-branca.png" alt="Yale Barbosa, planejadora financeira"><form class="login-card" id="fLogin">' +
+    app.innerHTML = '<div class="login"><div class="login-wrap"><img class="login-logo" src="logo-branca.png" alt="Yale Barbosa, planejadora financeira">' + miolo + '</div></div>';
+  }
+  function telaLogin(aviso) {
+    casca('<form class="login-card" id="fLogin">' +
       '<div class="eyebrow">Área da planejadora</div><h1>Seu painel</h1>' +
       '<label class="campo">E-mail<input type="email" name="email" autocomplete="username" required></label>' +
       '<label class="campo">Senha<input type="password" name="senha" autocomplete="current-password" required></label>' +
-      '<div class="erro" id="erro" role="alert"></div>' +
-      '<button class="btn gold" type="submit">Entrar <span aria-hidden="true">→</span></button></form></div></div>';
+      '<div class="erro" id="erro" role="alert">' + J.esc(aviso || '') + '</div>' +
+      '<button class="btn gold" type="submit">Entrar <span aria-hidden="true">→</span></button>' +
+      '<button type="button" class="esqueci" id="bEsqueci">Esqueci minha senha</button></form>');
+    $('bEsqueci').onclick = function () { telaRecuperar($('fLogin').email.value.trim()); };
     $('fLogin').onsubmit = async function (e) {
       e.preventDefault();
       const f = e.target, b = f.querySelector('button'); b.disabled = true;
       const erro = await api.entrar(f.email.value.trim(), f.senha.value);
       if (erro) { $('erro').textContent = erro; b.disabled = false; return; }
       location.reload();
+    };
+  }
+
+  function telaRecuperar(email) {
+    casca('<form class="login-card" id="fRec">' +
+      '<div class="eyebrow">Recuperar acesso</div><h1>Esqueci minha senha</h1>' +
+      '<p class="login-txt">Informe o seu e-mail. Você vai receber um link para criar uma senha nova.</p>' +
+      '<label class="campo">E-mail<input type="email" name="email" autocomplete="username" required value="' + J.esc(email || '') + '"></label>' +
+      '<div class="erro" id="erro" role="alert"></div>' +
+      '<button class="btn gold" type="submit">Enviar link <span aria-hidden="true">→</span></button>' +
+      '<button type="button" class="esqueci" id="bVoltar">Voltar para o login</button></form>');
+    $('bVoltar').onclick = function () { telaLogin(); };
+    $('fRec').onsubmit = async function (e) {
+      e.preventDefault();
+      const f = e.target, b = f.querySelector('[type=submit]'); b.disabled = true;
+      try {
+        await api.recuperar(f.email.value.trim());
+        casca('<div class="login-card"><div class="eyebrow">Recuperar acesso</div><h1>Confira o seu e-mail</h1>' +
+          '<p class="login-txt">Se <b>' + J.esc(f.email.value.trim()) + '</b> tiver acesso ao painel, chega em alguns minutos um e-mail com o link para criar a senha nova. Veja também a caixa de spam.</p>' +
+          '<p class="login-txt">Abra o link neste mesmo aparelho.</p>' +
+          '<button type="button" class="esqueci" id="bVoltar">Voltar para o login</button></div>');
+        $('bVoltar').onclick = function () { telaLogin(); };
+      } catch (err) {
+        const msg = /rate|limit|seconds/i.test(err.message || '') ? 'Muitos pedidos seguidos. Aguarde alguns minutos e tente de novo.' : 'Não foi possível enviar agora: ' + (err.message || err);
+        $('erro').textContent = msg; b.disabled = false;
+      }
+    };
+  }
+
+  function telaNovaSenha() {
+    casca('<form class="login-card" id="fNova">' +
+      '<div class="eyebrow">Recuperar acesso</div><h1>Crie a sua senha nova</h1>' +
+      '<label class="campo">Senha nova <small>(mínimo de 8 caracteres)</small><input type="password" name="s1" autocomplete="new-password" minlength="8" required></label>' +
+      '<label class="campo">Repita a senha<input type="password" name="s2" autocomplete="new-password" minlength="8" required></label>' +
+      '<div class="erro" id="erro" role="alert"></div>' +
+      '<button class="btn gold" type="submit">Salvar e entrar <span aria-hidden="true">→</span></button></form>');
+    $('fNova').onsubmit = async function (e) {
+      e.preventDefault();
+      const f = e.target, b = f.querySelector('[type=submit]');
+      if (f.s1.value.length < 8) { $('erro').textContent = 'A senha precisa ter pelo menos 8 caracteres.'; return; }
+      if (f.s1.value !== f.s2.value) { $('erro').textContent = 'As duas senhas não são iguais.'; return; }
+      b.disabled = true;
+      try {
+        await api.trocarSenha(f.s1.value);
+        history.replaceState(null, '', location.pathname);
+        location.reload();
+      } catch (err) { $('erro').textContent = 'Não foi possível salvar: ' + (err.message || err); b.disabled = false; }
     };
   }
 
