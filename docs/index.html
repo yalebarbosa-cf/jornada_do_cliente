@@ -287,6 +287,75 @@
   .crit input[type=date] { padding: 6px 10px; font-size: 14px; }
   @media (max-width: 720px) { .crit { grid-template-columns: minmax(0, 1fr); padding-left: 0; } }
 
+
+  /* Metas e Resultados */
+  .sec-tit { font-size: 26px; margin: 34px 0 16px; }
+  .sec-linha { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin: 34px 0 16px; }
+  .sec-linha .sec-tit { margin: 0; }
+  .mes-sel { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+  .mes-sel select { width: auto; }
+  .modal-card .kpi .v { font-size: 28px; }
+  .modal-card.largo .modal-acoes { position: sticky; bottom: -28px; background: var(--card); padding: 14px 0 4px; margin-bottom: -4px; }
+  .kpis.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kpis.sete { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 16px; }
+  .kpi.verde { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .kpi.verde .l { color: #E3F0E6; } .kpi.verde .s { color: #D2E6D7; }
+  .leads-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: center; background: var(--night); color: var(--on-night); border-radius: 22px; padding: 22px 26px; margin-bottom: 16px; }
+  .leads-card .lc-n { font: 500 56px/1 var(--display); color: var(--coin); min-width: 70px; text-align: center; }
+  .leads-card .l { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--coin); }
+  .leads-card p { margin-top: 6px; font-size: 15.5px; }
+  .leads-card b { color: #fff; }
+  .lc-funil { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 12px; font-size: 13px; color: var(--on-night-soft); align-items: center; }
+  .lc-funil b { color: var(--coin); margin-left: 3px; }
+  .lc-funil i { font-style: normal; opacity: .6; }
+  .legenda { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+  .lg-bar { width: 12px; height: 12px; border-radius: 3px; background: var(--coin); }
+  .lg-lin { width: 18px; height: 3px; border-radius: 2px; background: var(--night); margin-left: 10px; }
+  .grafico { width: 100%; height: auto; display: block; }
+  .gr-grade { stroke: var(--line); stroke-width: 1; }
+  .gr-eixo { font: 500 11px var(--body); fill: var(--ink-soft); }
+  .gr-bar { fill: var(--coin); }
+  .gr-bar:hover { fill: var(--gold); }
+  .gr-lin { fill: none; stroke: var(--night); stroke-width: 2.5; stroke-linejoin: round; }
+  .gr-pt { fill: var(--card); stroke: var(--night); stroke-width: 2; }
+  .tabela-wrap { overflow-x: auto; }
+  .tab-proj { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; min-width: 720px; }
+  .tab-proj th { text-align: right; font-size: 12px; font-weight: 600; color: var(--ink-soft); padding: 8px 10px; border-bottom: 1.5px solid var(--line); white-space: nowrap; }
+  .tab-proj td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .tab-proj th:first-child, .tab-proj td:first-child { text-align: left; }
+  .tab-proj tr:last-child td { font-weight: 600; border-bottom: 0; }
+  .tab-proj .neg { color: var(--danger); }
+  .tab-proj .pos { color: var(--ok); font-weight: 600; }
+  .formula { font-size: 13px; color: var(--ink-soft); margin-top: 14px; }
+  .fm { display: grid; gap: 14px; }
+  .fm-linha { display: grid; grid-template-columns: 150px minmax(0, 1fr) 80px 200px; gap: 14px; align-items: center; font-size: 14.5px; }
+  .fm-nome { font-weight: 600; }
+  .fm-barra { height: 12px; border-radius: 999px; background: var(--paper-2); overflow: hidden; }
+  .fm-barra span { display: block; height: 100%; border-radius: 999px; background: var(--coin); transition: width .6s var(--ease); }
+  .fm-linha.bateu .fm-barra span { background: var(--ok); }
+  .fm-linha.bateu .fm-num b { color: var(--ok); }
+  .fm-num { font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+  .fm-num b { color: var(--ink); font-size: 16px; }
+  .fm-conv { font-size: 13px; color: var(--ink-soft); }
+  .fm-conv b { color: var(--ink); }
+  .duas.iguais { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 16px; }
+  .bh { display: grid; gap: 10px; }
+  .bh-l { display: grid; grid-template-columns: 150px minmax(0, 1fr) 28px; gap: 10px; align-items: center; font-size: 14px; }
+  .bh-l b { text-align: right; font-variant-numeric: tabular-nums; }
+  .bh-trilho { height: 12px; border-radius: 999px; background: var(--paper-2); overflow: hidden; }
+  .bh-enche { display: block; height: 100%; border-radius: 999px; background: var(--coin); }
+  .bh-enche.ganho { background: var(--ok); }
+  .bh-enche.perdido { background: color-mix(in srgb, var(--danger) 70%, var(--line)); }
+  .bh-enche.atend { background: var(--night); }
+  .vazio-meta { text-align: center; padding: 40px 24px; display: grid; justify-items: center; gap: 8px; }
+  .modal-card.largo { width: min(100%, 860px); }
+  .sub-tit { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--gold); margin-top: 6px; }
+  .conv-total { background: var(--paper-2); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+  .conv-total b { font-size: 18px; }
+  .aviso-meta { background: color-mix(in srgb, var(--coin) 22%, var(--card)); border: 1px solid var(--coin); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+  @media (max-width: 1000px) { .kpis.sete { grid-template-columns: repeat(2, minmax(0, 1fr)); } .duas.iguais { grid-template-columns: minmax(0, 1fr); } .fm-linha { grid-template-columns: 130px minmax(0, 1fr) 70px; } .fm-conv { grid-column: 2 / -1; margin-top: -8px; } }
+  @media (max-width: 720px) { .kpis.tres { grid-template-columns: minmax(0, 1fr); } .leads-card { grid-template-columns: minmax(0, 1fr); } .leads-card .lc-n { text-align: left; } .fm-linha { grid-template-columns: minmax(0, 1fr) 70px; } .fm-barra { grid-column: 1 / -1; grid-row: 2; } .fm-conv { grid-column: 1 / -1; margin-top: 0; } .bh-l { grid-template-columns: 120px minmax(0, 1fr) 24px; } }
+
   /* Barra de salvar, modais e avisos */
   .barra { position: fixed; left: var(--lat-w); right: 0; bottom: 0; z-index: 30; background: color-mix(in srgb, var(--card) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
   .barra .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 12px; }
@@ -380,10 +449,11 @@
     casa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
     pessoas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>',
     crm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="12" cy="10.5" r="2.5"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/></svg>',
+    metas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
     agenda: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></svg>',
     sair: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>'
   };
-  const S = { leads: [], clientes: [], config: {} };
+  const S = { leads: [], clientes: [], config: {}, historico: [], meta: null };
 
   function uuid() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
@@ -411,10 +481,22 @@
       if (mem) return mem;
       try { mem = JSON.parse(localStorage.getItem(CH)); } catch (e) { mem = null; }
       if (!mem || !mem.leads) mem = semente();
+      if (!mem.historico) mem.historico = historicoDemo(mem.leads);
       return mem;
     };
     const gravar = function () { try { localStorage.setItem(CH, JSON.stringify(mem)); } catch (e) {} };
     const copia = function (x) { return JSON.parse(JSON.stringify(x)); };
+    function historicoDemo(leads) {
+      const ordem = ['novo', 'contato', 'diagnostico', 'proposta', 'fechado'];
+      const h = [];
+      leads.forEach(function (l) {
+        const ini = new Date(l.created_at); const alvo = l.etapa === 'followup' ? 'proposta' : l.etapa === 'perdido' ? 'proposta' : l.etapa;
+        const k = ordem.indexOf(alvo);
+        for (let i = 0; i <= Math.max(0, k); i++) h.push({ lead_id: l.id, etapa: ordem[i], em: new Date(ini.getTime() + i * 2 * 86400000).toISOString() });
+        if (l.etapa === 'followup' || l.etapa === 'perdido') h.push({ lead_id: l.id, etapa: l.etapa, em: new Date(ini.getTime() + 9 * 86400000).toISOString() });
+      });
+      return h;
+    }
     function semente() {
       const hoje = J.hojeISO();
       const d = function (n) { const x = J.parseData(hoje); x.setDate(x.getDate() + n); return J.iso(x); };
@@ -444,21 +526,26 @@
         L({ nome: 'Mariana Albuquerque', etapa: 'fechado', cliente_id: c1, valor_proposta: 597 }),
         L({ nome: 'Patrícia Gomes', etapa: 'perdido', motivo_perda: 'Preferiu adiar para o ano que vem' })
       ];
+      const iniMes = new Date(); iniMes.setDate(1); iniMes.setHours(9, 0, 0, 0);
+      leads.forEach(function (l, i) { if (!l.created_at || l.created_at === agora) l.created_at = new Date(iniMes.getTime() + (i % 6) * 86400000).toISOString(); if (['proposta', 'followup', 'fechado'].indexOf(l.etapa) >= 0) { l.diagnostico_realizado = true; if (!l.diagnostico_em) l.diagnostico_em = new Date(iniMes.getTime() + 8 * 86400000).toISOString(); } });
       const atividades = [
         { id: uuid(), lead_id: leads[2].id, tipo: 'whatsapp', texto: 'Primeiro contato. Respondeu rápido e quer entender quanto pode retirar do escritório.', criado_em: ts(-2, 11) },
         { id: uuid(), lead_id: leads[5].id, tipo: 'reuniao', texto: 'Diagnóstico feito. Foco em aposentadoria e proteção.', criado_em: ts(-6, 14) },
         { id: uuid(), lead_id: leads[5].id, tipo: 'email', texto: 'Proposta enviada.', criado_em: ts(-5, 10) }
       ];
-      return { leads: leads, clientes: clientes, atividades: atividades, config: { google_agenda: '', whatsapp: '' } };
+      const meta = { id: uuid(), nome: 'Meta ' + new Date().getFullYear(), novos_mes: 4, valor_mensal: 597, permanencia: 12, tx_lead_reuniao: 50, tx_reuniao_diag: 80, tx_diag_proposta: 70, tx_proposta_ganho: 40, marketing: 300, custo_fixo: 350, impostos_pct: 8, custo_ferramenta: 15, ativa: true, created_at: agora };
+      return { leads: leads, clientes: clientes, atividades: atividades, historico: historicoDemo(leads), meta: meta, config: { google_agenda: '', whatsapp: '' } };
     }
     api = {
       async sessao() { return { email: 'demonstração' }; },
       async entrar() { return null; },
       async recuperar() {},
       async sair() {},
-      async carregar() { const m = ler(); S.leads = copia(m.leads); S.clientes = copia(m.clientes).map(ordenarReunioes); S.config = copia(m.config || {}); },
-      async criarLead(l) { const n = Object.assign({ id: uuid(), etapa: 'novo', etapa_desde: new Date().toISOString(), created_at: new Date().toISOString() }, l); ler().leads.push(n); gravar(); return n.id; },
-      async atualizarLead(id, campos) { const l = ler().leads.find(function (x) { return x.id === id; }); if (campos.etapa && campos.etapa !== l.etapa) campos.etapa_desde = new Date().toISOString(); Object.assign(l, campos, { updated_at: new Date().toISOString() }); gravar(); },
+      async carregar() { const m = ler(); S.leads = copia(m.leads); S.clientes = copia(m.clientes).map(ordenarReunioes); S.config = copia(m.config || {}); S.historico = copia(m.historico || []); S.meta = m.meta ? copia(m.meta) : null; },
+      async salvarMeta(meta, nova) { const m = ler(); m.meta = Object.assign({}, nova ? { id: uuid(), created_at: new Date().toISOString() } : m.meta, meta, { ativa: true }); gravar(); },
+      async excluirMeta() { ler().meta = null; gravar(); },
+      async criarLead(l) { const n = Object.assign({ id: uuid(), etapa: 'novo', etapa_desde: new Date().toISOString(), created_at: new Date().toISOString() }, l); ler().leads.push(n); mem.historico.push({ lead_id: n.id, etapa: n.etapa, em: n.created_at }); gravar(); return n.id; },
+      async atualizarLead(id, campos) { const l = ler().leads.find(function (x) { return x.id === id; }); if (campos.etapa && campos.etapa !== l.etapa) { campos.etapa_desde = new Date().toISOString(); mem.historico.push({ lead_id: id, etapa: campos.etapa, em: campos.etapa_desde }); } Object.assign(l, campos, { updated_at: new Date().toISOString() }); gravar(); },
       async excluirLead(id) { ler(); mem.leads = mem.leads.filter(function (x) { return x.id !== id; }); mem.atividades = mem.atividades.filter(function (a) { return a.lead_id !== id; }); gravar(); },
       async atividades(leadId) { return copia(ler().atividades.filter(function (a) { return a.lead_id === leadId; })).sort(function (a, b) { return b.criado_em.localeCompare(a.criado_em); }); },
       async addAtividade(a) { ler().atividades.push(Object.assign({ id: uuid(), criado_em: new Date().toISOString() }, a)); gravar(); },
@@ -475,7 +562,7 @@
     const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
     const ok = function (r) { if (r.error) throw r.error; return r.data; };
     const vazioNulo = function (o) { const x = {}; Object.keys(o).forEach(function (k) { x[k] = o[k] === '' ? null : o[k]; }); return x; };
-    const CAMPOS_LEAD = ['nome', 'whatsapp', 'email', 'origem', 'profissao', 'renda_faixa', 'momento', 'quando_comecar', 'motivo', 'etapa', 'diagnostico_em', 'proximo_passo', 'proximo_passo_data', 'valor_proposta', 'motivo_perda', 'cliente_id'];
+    const CAMPOS_LEAD = ['nome', 'whatsapp', 'email', 'origem', 'profissao', 'renda_faixa', 'momento', 'quando_comecar', 'motivo', 'etapa', 'diagnostico_em', 'proximo_passo', 'proximo_passo_data', 'valor_proposta', 'motivo_perda', 'cliente_id', 'diagnostico_realizado'];
     const CAMPOS_CLI = ['nome', 'email', 'whatsapp', 'profissao', 'inicio', 'valor_mensal', 'situacao', 'observacoes', 'estrutura', 'como_iniciamos', 'onde_estamos', 'para_onde_vamos', 'ativo'];
     const filtra = function (o, campos) { const x = {}; campos.forEach(function (k) { if (k in o) x[k] = o[k]; }); return vazioNulo(x); };
     const reu = function (r, cid) { return { id: r.id, cliente_id: cid, ordem: r.ordem, data: r.data || null, hora: r.hora || null, tema: r.tema || null, realizada: !!r.realizada, resumo: r.resumo || null, combinados: r.combinados || null }; };
@@ -493,9 +580,12 @@
         const res = await Promise.all([
           sb.from('leads').select('*').order('created_at', { ascending: false }),
           sb.from('clientes').select('*, reunioes(*)').order('nome'),
-          sb.from('configuracoes').select('*').maybeSingle()
+          sb.from('configuracoes').select('*').maybeSingle(),
+          sb.from('etapas_historico').select('lead_id, etapa, em').order('em'),
+          sb.from('metas').select('*').eq('ativa', true).maybeSingle()
         ]);
         S.leads = ok(res[0]) || []; S.clientes = (ok(res[1]) || []).map(ordenarReunioes); S.config = ok(res[2]) || {};
+        S.historico = ok(res[3]) || []; S.meta = ok(res[4]) || null;
       },
       async criarLead(l) { return ok(await sb.from('leads').insert(filtra(l, CAMPOS_LEAD)).select('id').single()).id; },
       async atualizarLead(id, campos) { ok(await sb.from('leads').update(filtra(campos, CAMPOS_LEAD)).eq('id', id)); },
@@ -515,6 +605,13 @@
       },
       async excluirCliente(id) { ok(await sb.from('clientes').delete().eq('id', id)); },
       async novoToken(id) { const t = uuid(); ok(await sb.from('clientes').update({ token: t }).eq('id', id)); return t; },
+      async salvarMeta(m, nova) {
+        const campos = ['nome', 'novos_mes', 'valor_mensal', 'permanencia', 'tx_lead_reuniao', 'tx_reuniao_diag', 'tx_diag_proposta', 'tx_proposta_ganho', 'marketing', 'custo_fixo', 'impostos_pct', 'custo_ferramenta'];
+        const x = {}; campos.forEach(function (k) { x[k] = m[k]; });
+        if (nova) ok(await sb.rpc('nova_meta', { p: x }));
+        else ok(await sb.from('metas').update(x).eq('id', m.id));
+      },
+      async excluirMeta(id) { ok(await sb.from('metas').delete().eq('id', id)); },
       async trocarSenha(nova) { const r = await sb.auth.updateUser({ password: nova }); if (r.error) throw r.error; },
       async todasAtividades() { return ok(await sb.from('atividades').select('*').order('criado_em', { ascending: false })) || []; },
       async salvarConfig(c) { ok(await sb.from('configuracoes').upsert(vazioNulo({ owner_id: uid, google_agenda: c.google_agenda || '', whatsapp: c.whatsapp || '' }))); }
@@ -542,7 +639,7 @@
 
   const MENU = [
     ['inicio', 'Início', 'casa'], ['clientes', 'Clientes', 'pessoas'], ['funil', 'CRM', 'crm'],
-    ['agenda', 'Agenda', 'agenda'], ['configuracoes', 'Configurações', 'eng']
+    ['agenda', 'Agenda', 'agenda'], ['metas', 'Metas e Resultados', 'metas'], ['configuracoes', 'Configurações', 'eng']
   ];
   function montarLateral(sessao) {
     $('lateral').hidden = false; $('topoM').hidden = false;
@@ -586,6 +683,7 @@
     if (h === 'agenda') return telaAgenda();
     if (h === 'funil' || h === 'crm') return telaFunil();
     if (h === 'configuracoes') return telaConfig();
+    if (h === 'metas') return telaMetas();
     if (h === 'clientes') return telaClientes();
     return telaInicio();
   }
@@ -954,6 +1052,7 @@
           '<label class="campo cheio">O que fazer<input type="text" data-l="proximo_passo" value="' + J.esc(l.proximo_passo || '') + '" placeholder="Ex.: enviar o formulário"></label>' +
           '<label class="campo">Quando<input type="date" data-l="proximo_passo_data" value="' + J.esc(l.proximo_passo_data || '') + '"></label>' +
           '<label class="campo">Diagnóstico<input type="datetime-local" data-l="diagnostico_em" value="' + J.tsParaInput(l.diagnostico_em) + '"></label>' +
+          '<label class="marca cheio"><input type="checkbox" id="diagFeito"' + (l.diagnostico_realizado ? ' checked' : '') + '> Diagnóstico realizado <span class="suave">(conta na meta do mês)</span></label>' +
         '</div>' + (diag.data ? '<p style="margin-top:12px"><a class="gbtn" href="' + J.linkGoogle('Diagnóstico · ' + l.nome, diag.data, diag.hora, 60, l.motivo || '') + '" target="_blank" rel="noopener">' + IC.cal + 'Pôr o diagnóstico na Agenda do Google</a></p>' : '') + '</div>' +
         '<div class="bloco"><h2>Dados</h2><div class="grade" style="margin-top:12px">' +
           '<label class="campo cheio">Nome<input type="text" data-l="nome" value="' + J.esc(l.nome) + '"></label>' +
@@ -977,6 +1076,7 @@
       b.onclick = function () { l.etapa = b.dataset.e; app.querySelectorAll('.etapas-sel button').forEach(function (x) { x.classList.toggle('on', x === b); }); marcarMudanca(); };
     });
     $('salvar').onclick = salvarLead;
+    $('diagFeito').onchange = function (e) { l.diagnostico_realizado = e.target.checked; marcarMudanca(); };
     if ($('bFechar')) $('bFechar').onclick = function () { modalNovoCliente(leadAtual); };
     if ($('bPerder')) $('bPerder').onclick = function () { modalPerder(leadAtual); };
     if ($('bReabrir')) $('bReabrir').onclick = async function () { await api.atualizarLead(l.id, { etapa: 'followup', motivo_perda: '' }); await api.carregar(); toast('Lead de volta ao funil, em follow-up.'); rota(); };
@@ -1017,7 +1117,7 @@
         nome: l.nome.trim(), whatsapp: l.whatsapp, email: l.email, profissao: l.profissao, origem: l.origem, renda_faixa: l.renda_faixa,
         quando_comecar: l.quando_comecar, momento: l.momento, motivo: l.motivo, etapa: l.etapa, proximo_passo: l.proximo_passo,
         proximo_passo_data: l.proximo_passo_data || null, diagnostico_em: typeof l.diagnostico_em === 'string' && l.diagnostico_em.length === 16 ? J.inputParaTs(l.diagnostico_em) : (l.diagnostico_em || null),
-        valor_proposta: numero(l.valor_proposta), motivo_perda: l.motivo_perda
+        valor_proposta: numero(l.valor_proposta), motivo_perda: l.motivo_perda, diagnostico_realizado: !!l.diagnostico_realizado
       };
       await api.atualizarLead(l.id, campos);
       await api.carregar(); mudou = false;
@@ -1092,7 +1192,7 @@
     app.innerHTML =
       '<div class="cab"><div><div class="eyebrow">Acompanhamento</div><h1>Clientes</h1><p>' + conta('ativo') + ' em atendimento' + (receita ? ' · ' + J.fmtMoeda(receita) + ' por mês' : '') + '</p></div>' +
         '<div class="cab-acoes"><input type="search" id="buscaC" placeholder="Buscar cliente" aria-label="Buscar cliente" value="' + J.esc(buscaCli) + '" style="width:220px"><button class="btn small" id="bNovoCli">' + IC.mais + 'Novo cliente</button></div></div>' +
-      '<div class="filtros">' + [['ativo', 'Em atendimento'], ['pausado', 'Pausados'], ['encerrado', 'Encerrados']].map(function (f) {
+      '<div class="filtros">' + [['ativo', 'Em atendimento'], ['pausado', 'Pausados'], ['encerrado', 'Encerrados'], ['cancelado', 'Cancelados']].map(function (f) {
         return '<button data-f="' + f[0] + '" class="' + (filtroCli === f[0] ? 'on' : '') + '">' + f[1] + ' (' + conta(f[0]) + ')</button>';
       }).join('') + '</div>' +
       (itens.length ? '<div class="lista">' + itens.map(function (c) {
@@ -1160,7 +1260,7 @@
         '<label class="campo">E-mail<input type="email" data-c="email" value="' + J.esc(c.email || '') + '"></label>' +
         '<label class="campo">Profissão<input type="text" data-c="profissao" value="' + J.esc(c.profissao || '') + '"></label>' +
         '<label class="campo">Valor mensal (R$)<input type="text" inputmode="decimal" data-c="valor_mensal" value="' + J.esc(c.valor_mensal == null ? '' : String(c.valor_mensal).replace('.', ',')) + '"></label>' +
-        '<label class="campo">Situação<select data-c="situacao">' + [['ativo', 'Em atendimento'], ['pausado', 'Pausado'], ['encerrado', 'Encerrado']].map(function (s) { return '<option value="' + s[0] + '"' + (c.situacao === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label>' +
+        '<label class="campo">Situação<select data-c="situacao">' + [['ativo', 'Em atendimento'], ['pausado', 'Pausado'], ['encerrado', 'Encerrado (concluiu o ciclo)'], ['cancelado', 'Cancelado']].map(function (s) { return '<option value="' + s[0] + '"' + (c.situacao === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label>' +
         campoTexto('observacoes', 'Anotações internas', '', c.observacoes) +
       '</div><div class="acoes-link"><label class="toggle"><input type="checkbox" id="ativo"' + (c.ativo ? ' checked' : '') + '> Link da jornada ativo</label>' +
         '<button class="link" id="novoLink" type="button">Gerar novo link</button><button class="remover" id="excluir" type="button">Excluir cliente</button></div></div>';
@@ -1266,6 +1366,239 @@
   }
 
   // ==========================================================
+  // Metas e Resultados
+  // ==========================================================
+  const META_CAMPOS = [
+    ['nome', 'Nome da meta', 'texto'], ['novos_mes', 'Novos clientes pagantes por mês', 'int'], ['valor_mensal', 'Valor mensal do planejamento (R$)', 'num'],
+    ['permanencia', 'Tempo médio de permanência (meses)', 'int'], ['tx_lead_reuniao', 'Lead → Reunião agendada (%)', 'pct'], ['tx_reuniao_diag', 'Reunião → Diagnóstico (%)', 'pct'],
+    ['tx_diag_proposta', 'Diagnóstico → Proposta (%)', 'pct'], ['tx_proposta_ganho', 'Proposta → Ganho (%)', 'pct'], ['marketing', 'Investimento mensal em marketing (R$)', 'num'],
+    ['custo_fixo', 'Custo fixo mensal (R$)', 'num'], ['impostos_pct', 'Impostos e taxas sobre a receita (%)', 'pct0'], ['custo_ferramenta', 'Custo de ferramenta por cliente ativo (R$)', 'num']
+  ];
+  const ETAPAS_META = [['lead', 'Novo lead'], ['reuniao', 'Reunião agendada'], ['diag', 'Diagnóstico'], ['proposta', 'Proposta'], ['ganho', 'Ganho']];
+  const pctTxt = function (x, casas) { return x == null || !isFinite(x) ? '—' : (x * 100).toLocaleString('pt-BR', { maximumFractionDigits: casas == null ? 1 : casas }) + '%'; };
+  const moeda0 = function (v) { return (v < 0 ? '−' : '') + 'R$ ' + Math.round(Math.abs(v)).toLocaleString('pt-BR'); };
+
+  function projetar(m) {
+    const n = Number(m.novos_mes) || 0, v = Number(m.valor_mensal) || 0, p = Number(m.permanencia) || 1;
+    const cf = Number(m.custo_ferramenta) || 0, fixo = Number(m.custo_fixo) || 0, imp = (Number(m.impostos_pct) || 0) / 100, mkt = Number(m.marketing) || 0;
+    let acum = 0; const meses = [];
+    for (let i = 1; i <= 12; i++) {
+      const ativos = Math.min(n * i, n * p), receita = ativos * v, ferr = ativos * cf, outras = fixo + imp * receita + mkt, res = receita - ferr - outras;
+      acum += res;
+      meses.push({ mes: i, ativos: ativos, receita: receita, ferr: ferr, outras: outras, res: res, acum: acum, margem: receita ? res / receita : null });
+    }
+    const t = [m.tx_lead_reuniao, m.tx_reuniao_diag, m.tx_diag_proposta, m.tx_proposta_ganho].map(function (x) { return (Number(x) || 0) / 100; });
+    const ok = t.every(function (x) { return x > 0; });
+    const ganho = n, proposta = ok ? Math.ceil(ganho / t[3]) : null, diag = ok ? Math.ceil(proposta / t[2]) : null, reuniao = ok ? Math.ceil(diag / t[1]) : null, lead = ok ? Math.ceil(reuniao / t[0]) : null;
+    const ms = meses.filter(function (x) { return x.margem != null; }).map(function (x) { return x.margem; });
+    return { meses: meses, funil: { lead: lead, reuniao: reuniao, diag: diag, proposta: proposta, ganho: ganho }, taxas: t, conv: ok ? t[0] * t[1] * t[2] * t[3] : null,
+      margemMedia: ms.length ? ms.reduce(function (a, b) { return a + b; }, 0) / ms.length : null };
+  }
+
+  function realizado(ym) {
+    const y = Number(ym.slice(0, 4)), mo = Number(ym.slice(5, 7));
+    const ini = new Date(y, mo - 1, 1), fim = new Date(y, mo, 1);
+    const fimISO = J.iso(new Date(y, mo, 0));
+    const noMes = function (ts) { if (!ts) return false; const d = new Date(ts); return d >= ini && d < fim; };
+    const entrou = function (etapa) { const m = {}; S.historico.forEach(function (h) { if (h.etapa === etapa && noMes(h.em)) m[h.lead_id] = m[h.lead_id] || h.em; }); return m; };
+    const leadsMes = S.leads.filter(function (l) { return noMes(l.created_at); });
+    const reuniao = Object.keys(entrou('diagnostico'));
+    const diag = S.leads.filter(function (l) { return l.diagnostico_realizado && noMes(l.diagnostico_em); }).map(function (l) { return l.id; });
+    const proposta = Object.keys(entrou('proposta'));
+    const ganhoMap = entrou('fechado'); const ganho = Object.keys(ganhoMap);
+    const lead = function (id) { return S.leads.find(function (l) { return l.id === id; }); };
+    const dias = ganho.map(function (id) { const l = lead(id); return l ? (new Date(ganhoMap[id]) - new Date(l.created_at)) / 86400000 : null; }).filter(function (x) { return x != null && x >= 0; });
+    const tickets = ganho.map(function (id) { const l = lead(id); if (!l) return null; const c = l.cliente_id ? S.clientes.find(function (x) { return x.id === l.cliente_id; }) : null; const v = c && c.valor_mensal != null ? c.valor_mensal : l.valor_proposta; return v == null ? null : Number(v); }).filter(function (x) { return x != null; });
+    const ativos = S.clientes.filter(function (c) {
+      const inicio = c.inicio || (c.created_at && J.iso(new Date(c.created_at)));
+      if (!inicio || inicio > fimISO) return false;
+      if (c.encerrado_em && c.encerrado_em <= fimISO) return false;
+      if (c.situacao === 'pausado') return false;
+      return c.situacao === 'ativo' || (c.encerrado_em && c.encerrado_em > fimISO);
+    }).length;
+    const cancelados = S.clientes.filter(function (c) { return c.situacao === 'cancelado' && c.encerrado_em && c.encerrado_em.slice(0, 7) === ym; }).length;
+    return {
+      funil: { lead: leadsMes.length, reuniao: reuniao.length, diag: diag.length, proposta: proposta.length, ganho: ganho.length },
+      porEtapa: J.ETAPAS.map(function (e) { return { nome: e.nome, id: e.id, n: leadsMes.filter(function (l) { return l.etapa === e.id; }).length }; }),
+      ativos: ativos, cancelados: cancelados,
+      tempo: dias.length ? dias.reduce(function (a, b) { return a + b; }, 0) / dias.length : null,
+      ticket: tickets.length ? tickets.reduce(function (a, b) { return a + b; }, 0) / tickets.length : null
+    };
+  }
+
+  function funilAtendimento() {
+    const faixas = [['Antes do 1º encontro', 0, 0], ['1º encontro', 1, 1], ['Encontros 2 a 3', 2, 3], ['Encontros 4 a 6', 4, 6], ['Acompanhamento', 7, 999]];
+    const ativos = S.clientes.filter(function (c) { return c.situacao === 'ativo'; });
+    return faixas.map(function (f) { return { nome: f[0], n: ativos.filter(function (c) { const k = c.reunioes.filter(function (r) { return r.realizada; }).length; return k >= f[1] && k <= f[2]; }).length }; });
+  }
+
+  let mesMetas = J.hojeISO().slice(0, 7);
+  function telaMetas() {
+    const m = S.meta;
+    const opcoesMes = []; const hoje = new Date();
+    for (let i = 0; i < 13; i++) { const d = new Date(hoje.getFullYear(), hoje.getMonth() - i, 1); const v = J.iso(d).slice(0, 7); const nm = J.fmtLonga(v + '-01').replace(/^1 de /, '').replace(' de ', ' '); opcoesMes.push('<option value="' + v + '"' + (v === mesMetas ? ' selected' : '') + '>' + nm.charAt(0).toUpperCase() + nm.slice(1) + '</option>'); }
+    let topo, proj = '';
+    if (!m) {
+      topo = '<div class="cab"><div><div class="eyebrow">Gestão do negócio</div><h1>Metas e Resultados</h1><p>Projete os próximos 12 meses e acompanhe o real contra a meta.</p></div></div>' +
+        '<div class="bloco vazio-meta"><h2>Nenhuma meta ativa</h2><p class="sub">Defina quantos clientes quer fechar por mês, o valor do planejamento e as taxas do seu funil. O painel calcula a projeção e quantos leads você precisa.</p><button class="btn" id="bNovaMeta">' + IC.mais + 'Criar meta</button></div>';
+    } else {
+      const P = projetar(m); const u = P.meses[11];
+      topo = '<div class="cab"><div><div class="eyebrow">Gestão do negócio</div><h1>Metas e Resultados</h1><p>Meta ativa: <b>' + J.esc(m.nome) + '</b> · ' + m.novos_mes + ' novos clientes/mês a ' + J.fmtMoeda(m.valor_mensal) + '</p></div>' +
+        '<div class="cab-acoes"><button class="btn ghost small" id="bEditarMeta">Editar</button><button class="btn ghost small" id="bExcluirMeta">Excluir</button><button class="btn small" id="bNovaMeta">' + IC.mais + 'Nova meta</button></div></div>';
+      proj = '<h2 class="sec-tit">Projeção de 12 meses</h2>' + htmlProjecao(P, m);
+    }
+    const R0 = realizado(mesMetas);
+    app.innerHTML = topo + proj +
+      '<div class="sec-linha"><h2 class="sec-tit">Acompanhamento do mês</h2><label class="mes-sel">Mês <select id="selMes">' + opcoesMes.join('') + '</select></label></div>' +
+      htmlAcompanhamento(R0, m ? projetar(m) : null);
+    $('bNovaMeta').onclick = function () { modalMeta(null); };
+    if ($('bEditarMeta')) $('bEditarMeta').onclick = function () { modalMeta(S.meta); };
+    if ($('bExcluirMeta')) $('bExcluirMeta').onclick = async function () {
+      if (!confirm('Excluir a meta "' + S.meta.nome + '"? Os dados do CRM não são afetados.')) return;
+      try { await api.excluirMeta(S.meta.id); await api.carregar(); toast('Meta excluída.'); telaMetas(); } catch (e) { toast('Erro: ' + (e.message || e)); }
+    };
+    $('selMes').onchange = function (e) { mesMetas = e.target.value; telaMetas(); };
+  }
+
+  function htmlProjecao(P, m) {
+    const u = P.meses[11];
+    return '<div class="kpis tres">' +
+        '<div class="kpi"><div class="l">Clientes no mês 12</div><div class="v">' + u.ativos + '</div><div class="s">clientes ativos pagando</div></div>' +
+        '<div class="kpi"><div class="l">Receita no mês 12</div><div class="v">' + moeda0(u.receita) + '</div><div class="s">por mês</div></div>' +
+        '<div class="kpi verde"><div class="l">Acumulado em 12 meses</div><div class="v">' + moeda0(u.acum) + '</div><div class="s">resultado depois de custos e impostos</div></div>' +
+      '</div>' +
+      '<div class="leads-card"><div class="lc-n">' + (P.funil.lead == null ? '—' : P.funil.lead) + '</div><div><div class="l">Leads necessários por mês</div><p>Para fechar <b>' + m.novos_mes + ' cliente' + (m.novos_mes > 1 ? 's' : '') + '/mês</b> com conversão total de <b>' + pctTxt(P.conv) + '</b>, você precisa de <b>' + (P.funil.lead == null ? '—' : P.funil.lead) + ' leads por mês</b>.</p>' +
+        '<div class="lc-funil">' + ETAPAS_META.map(function (e, i) { return '<span>' + e[1] + ' <b>' + (P.funil[e[0]] == null ? '—' : P.funil[e[0]]) + '</b></span>' + (i < 4 ? '<i>→</i>' : ''); }).join('') + '</div></div></div>' +
+      '<div class="bloco"><div class="bloco-cab"><h2>Receita e clientes ativos</h2><div class="legenda"><span class="lg-bar"></span>Receita mensal<span class="lg-lin"></span>Clientes ativos</div></div>' + graficoCombinado(P.meses) + '</div>' +
+      '<div class="bloco"><div class="bloco-cab"><h2>Mês a mês</h2></div><div class="tabela-wrap">' + tabelaProjecao(P) + '</div>' +
+        '<p class="formula">Margem média: <b>' + pctTxt(P.margemMedia) + '</b> · Clientes ativos = novos/mês × mês, até novos/mês × permanência (' + m.permanencia + ' meses) · Resultado = Receita − Custo ferramenta − (Custo fixo + ' + (Number(m.impostos_pct) || 0).toLocaleString('pt-BR') + '% × Receita + Marketing)</p></div>';
+  }
+
+  function tabelaProjecao(P) {
+    return '<table class="tab-proj"><thead><tr><th>Mês</th><th>Clientes</th><th>Receita</th><th>Custo ferramenta</th><th>Outras despesas</th><th>Resultado</th><th>Acumulado</th><th>Margem</th></tr></thead><tbody>' +
+      P.meses.map(function (x) {
+        return '<tr><td>' + x.mes + '</td><td>' + x.ativos + '</td><td>' + moeda0(x.receita) + '</td><td>' + moeda0(x.ferr) + '</td><td>' + moeda0(x.outras) + '</td>' +
+          '<td class="' + (x.res < 0 ? 'neg' : '') + '">' + moeda0(x.res) + '</td><td class="' + (x.acum < 0 ? 'neg' : 'pos') + '">' + moeda0(x.acum) + '</td><td>' + pctTxt(x.margem, 0) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  }
+
+  function escalaBonita(max) {
+    if (max <= 0) return 1;
+    const pot = Math.pow(10, Math.floor(Math.log10(max))); const n = max / pot;
+    const passo = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
+    return passo * pot;
+  }
+  function graficoCombinado(meses) {
+    const W = 760, H = 310, ml = 64, mr = 44, mt = 28, mb = 34;
+    const iw = W - ml - mr, ih = H - mt - mb;
+    const maxR = escalaBonita(Math.max.apply(null, meses.map(function (x) { return x.receita; })) || 1);
+    const maxC = Math.max(4, Math.ceil(Math.max.apply(null, meses.map(function (x) { return x.ativos; })) / 4) * 4);
+    const bw = iw / 12 * 0.56;
+    const X = function (i) { return ml + iw / 12 * (i + 0.5); };
+    let g = '';
+    for (let k = 0; k <= 4; k++) {
+      const y = mt + ih - ih * k / 4;
+      g += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y + '" y2="' + y + '" class="gr-grade"/>' +
+        '<text x="' + (ml - 8) + '" y="' + (y + 4) + '" text-anchor="end" class="gr-eixo">' + (maxR * k / 4 >= 1000 ? 'R$ ' + (maxR * k / 4 / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil' : 'R$ ' + Math.round(maxR * k / 4)) + '</text>' +
+        '<text x="' + (W - mr + 8) + '" y="' + (y + 4) + '" class="gr-eixo">' + Math.round(maxC * k / 4) + '</text>';
+    }
+    meses.forEach(function (x, i) {
+      const h = ih * x.receita / maxR;
+      g += '<rect x="' + (X(i) - bw / 2) + '" y="' + (mt + ih - h) + '" width="' + bw + '" height="' + Math.max(0, h) + '" rx="4" class="gr-bar"><title>Mês ' + x.mes + ': ' + moeda0(x.receita) + ' · ' + x.ativos + ' clientes</title></rect>' +
+        '<text x="' + X(i) + '" y="' + (H - 10) + '" text-anchor="middle" class="gr-eixo">M' + x.mes + '</text>';
+    });
+    const pts = meses.map(function (x, i) { return X(i) + ',' + (mt + ih - ih * x.ativos / maxC); });
+    g += '<polyline points="' + pts.join(' ') + '" class="gr-lin"/>' + meses.map(function (x, i) { return '<circle cx="' + X(i) + '" cy="' + (mt + ih - ih * x.ativos / maxC) + '" r="4" class="gr-pt"><title>Mês ' + x.mes + ': ' + x.ativos + ' clientes</title></circle>'; }).join('');
+    g += '<text x="' + (W - 2) + '" y="' + (mt - 14) + '" text-anchor="end" class="gr-eixo">clientes</text><text x="' + (ml - 8) + '" y="' + (mt - 14) + '" text-anchor="end" class="gr-eixo">receita</text>';
+    return '<svg class="grafico" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Receita mensal em barras e clientes ativos em linha, meses 1 a 12">' + g + '</svg>';
+  }
+
+  function htmlAcompanhamento(R0, P) {
+    const meta = P ? P.funil : null;
+    const linhas = ETAPAS_META.map(function (e, i) {
+      const real = R0.funil[e[0]], alvo = meta ? meta[e[0]] : null;
+      const pct = alvo ? Math.min(100, Math.round(100 * real / alvo)) : 0;
+      const bateu = alvo != null && real >= alvo;
+      const convReal = i > 0 ? (R0.funil[ETAPAS_META[i - 1][0]] ? real / R0.funil[ETAPAS_META[i - 1][0]] : null) : null;
+      const convMeta = i > 0 && P ? P.taxas[i - 1] : null;
+      return '<div class="fm-linha' + (bateu ? ' bateu' : '') + '"><div class="fm-nome">' + e[1] + '</div>' +
+        '<div class="fm-barra"><span style="width:' + pct + '%"></span></div>' +
+        '<div class="fm-num"><b>' + real + '</b> / ' + (alvo == null ? '—' : alvo) + '</div>' +
+        '<div class="fm-conv">' + (i > 0 ? 'Conversão <b>' + pctTxt(convReal, 0) + '</b> · meta ' + pctTxt(convMeta, 0) : '') + '</div></div>';
+    }).join('');
+    const conv = R0.funil.lead ? R0.funil.ganho / R0.funil.lead : null;
+    const cards = [
+      ['Total de leads', R0.funil.lead, meta ? 'meta: ' + meta.lead : ''],
+      ['Conversão total', pctTxt(conv), P ? 'meta: ' + pctTxt(P.conv) : ''],
+      ['Ganhos', R0.funil.ganho, meta ? 'meta: ' + meta.ganho : ''],
+      ['Clientes ativos', R0.ativos, 'no fim do mês'],
+      ['Cancelados', R0.cancelados, 'no mês'],
+      ['Tempo médio de fechamento', R0.tempo == null ? '—' : Math.round(R0.tempo) + ' dias', 'da entrada ao ganho'],
+      ['Ticket médio dos ganhos', R0.ticket == null ? '—' : moeda0(R0.ticket), 'por mês']
+    ];
+    return '<div class="bloco"><div class="bloco-cab"><h2>Funil mensal · Real × Meta</h2>' + (P ? '' : '<span class="suave pequeno">Crie uma meta para comparar</span>') + '</div><div class="fm">' + linhas + '</div>' +
+        '<p class="formula">Reunião agendada = lead que entrou na etapa Diagnóstico no mês · Diagnóstico = reunião marcada como realizada no mês · Proposta e Ganho = leads que entraram nessas etapas no mês.</p></div>' +
+      '<div class="kpis sete">' + cards.map(function (c) { return '<div class="kpi"><div class="l">' + c[0] + '</div><div class="v">' + c[1] + '</div><div class="s">' + c[2] + '</div></div>'; }).join('') + '</div>' +
+      '<div class="duas iguais"><div><div class="bloco"><div class="bloco-cab"><h2>Funil de vendas</h2><span class="suave pequeno">leads do mês, por etapa atual</span></div>' + barrasH(R0.porEtapa, function (x) { return x.id === 'fechado' ? 'ganho' : x.id === 'perdido' ? 'perdido' : ''; }) + '</div></div>' +
+      '<div><div class="bloco"><div class="bloco-cab"><h2>Funil de atendimento</h2><span class="suave pequeno">clientes ativos hoje</span></div>' + barrasH(funilAtendimento(), function () { return 'atend'; }) + '</div></div></div>';
+  }
+  function barrasH(itens, classe) {
+    const max = Math.max(1, Math.max.apply(null, itens.map(function (x) { return x.n; })));
+    return '<div class="bh">' + itens.map(function (x) {
+      return '<div class="bh-l"><span class="bh-nome">' + x.nome + '</span><span class="bh-trilho"><span class="bh-enche ' + classe(x) + '" style="width:' + (x.n ? Math.max(3, Math.round(100 * x.n / max)) : 0) + '%"></span></span><b>' + x.n + '</b></div>';
+    }).join('') + '</div>';
+  }
+
+  function modalMeta(atualMeta) {
+    const editando = !!atualMeta;
+    const m = Object.assign({ nome: 'Meta ' + new Date().getFullYear(), novos_mes: 4, valor_mensal: 597, permanencia: 12, tx_lead_reuniao: 50, tx_reuniao_diag: 80, tx_diag_proposta: 70, tx_proposta_ganho: 40, marketing: '', custo_fixo: 350, impostos_pct: 8, custo_ferramenta: '' }, atualMeta || {});
+    const aviso = !editando && S.meta ? '<div class="aviso-meta">Você já tem a meta <b>' + J.esc(S.meta.nome) + '</b> ativa. Ao salvar esta, a anterior será substituída.</div>' : '';
+    const campo = function (k) {
+      const c = META_CAMPOS.find(function (x) { return x[0] === k; });
+      const v = m[k] == null ? '' : String(m[k]).replace('.', ',');
+      return '<label class="campo">' + c[1] + (['marketing', 'custo_ferramenta'].indexOf(k) >= 0 ? ' <small>(opcional)</small>' : '') + '<input type="text" inputmode="' + (c[2] === 'texto' ? 'text' : 'decimal') + '" name="' + k + '" value="' + J.esc(v) + '"' + (['nome', 'novos_mes', 'valor_mensal', 'permanencia', 'tx_lead_reuniao', 'tx_reuniao_diag', 'tx_diag_proposta', 'tx_proposta_ganho'].indexOf(k) >= 0 ? ' required' : '') + '></label>';
+    };
+    function passo1() {
+      modalEl.innerHTML = '<div class="modal"><form class="modal-card largo" id="fMeta"><div><div class="eyebrow">' + (editando ? 'Editar meta' : 'Nova meta') + ' · Etapa 1 de 2</div><h2 style="margin-top:10px">Premissas</h2></div>' + aviso +
+        '<div class="grade">' + '<div class="cheio">' + campo('nome') + '</div>' + campo('novos_mes') + campo('valor_mensal') + '<div class="cheio">' + campo('permanencia') + '</div></div>' +
+        '<div class="sub-tit">Taxas de conversão do funil</div><div class="grade">' + campo('tx_lead_reuniao') + campo('tx_reuniao_diag') + campo('tx_diag_proposta') + campo('tx_proposta_ganho') + '</div>' +
+        '<div class="conv-total">Conversão total: <b id="convTot">—</b> <span class="suave">Mercado: 8% a 15%</span></div>' +
+        '<div class="sub-tit">Custos</div><div class="grade">' + campo('custo_fixo') + campo('impostos_pct') + campo('marketing') + campo('custo_ferramenta') + '</div>' +
+        '<div class="erro" id="erroMeta" role="alert"></div>' +
+        '<div class="modal-acoes"><button type="button" class="btn ghost" data-fechar>Cancelar</button><button class="btn" type="submit">Revisar projeção <span aria-hidden="true">→</span></button></div></form></div>';
+      ligarModal();
+      const f = $('fMeta');
+      const ler = function () { const o = {}; META_CAMPOS.forEach(function (c) { const v = f[c[0]].value.trim(); o[c[0]] = c[2] === 'texto' ? v : (v === '' ? null : numero(v)); }); return o; };
+      const atualizaConv = function () { const o = ler(); const t = [o.tx_lead_reuniao, o.tx_reuniao_diag, o.tx_diag_proposta, o.tx_proposta_ganho]; $('convTot').textContent = t.every(function (x) { return x > 0; }) ? pctTxt(t.reduce(function (a, b) { return a * b / 100; }, 100) / 100) : '—'; };
+      f.addEventListener('input', atualizaConv); atualizaConv();
+      f.onsubmit = function (e) {
+        e.preventDefault(); const o = ler();
+        const erro = !o.nome ? 'Dê um nome à meta.' : !(o.novos_mes >= 1) || o.novos_mes % 1 ? 'Novos clientes por mês precisa ser um número inteiro a partir de 1.' :
+          !(o.valor_mensal > 0) ? 'Informe o valor mensal do planejamento.' : !(o.permanencia >= 1) || o.permanencia % 1 ? 'Permanência precisa ser um número inteiro de meses.' :
+          [o.tx_lead_reuniao, o.tx_reuniao_diag, o.tx_diag_proposta, o.tx_proposta_ganho].some(function (x) { return !(x > 0 && x <= 100); }) ? 'As taxas de conversão precisam estar entre 0,1% e 100%.' :
+          (o.impostos_pct != null && (o.impostos_pct < 0 || o.impostos_pct > 100)) ? 'Impostos precisa estar entre 0% e 100%.' : '';
+        if (erro) { $('erroMeta').textContent = erro; return; }
+        ['marketing', 'custo_fixo', 'impostos_pct', 'custo_ferramenta'].forEach(function (k) { if (o[k] == null) o[k] = 0; });
+        Object.assign(m, o); passo2();
+      };
+    }
+    function passo2() {
+      const P = projetar(m);
+      modalEl.innerHTML = '<div class="modal"><div class="modal-card largo"><div><div class="eyebrow">' + (editando ? 'Editar meta' : 'Nova meta') + ' · Etapa 2 de 2</div><h2 style="margin-top:10px">Revisão: ' + J.esc(m.nome) + '</h2></div>' + aviso +
+        htmlProjecao(P, m) +
+        '<div class="modal-acoes"><button type="button" class="btn ghost" id="bVoltarMeta">← Voltar</button><button class="btn gold" id="bSalvarMeta">Salvar Meta</button></div></div></div>';
+      ligarModal();
+      $('bVoltarMeta').onclick = passo1;
+      $('bSalvarMeta').onclick = async function () {
+        this.disabled = true;
+        try { await api.salvarMeta(m, !editando); await api.carregar(); modalEl.innerHTML = ''; toast(editando ? 'Meta atualizada.' : 'Meta salva.'); telaMetas(); }
+        catch (e) { this.disabled = false; toast('Não foi possível salvar: ' + (e.message || e)); }
+      };
+    }
+    passo1();
+  }
+
+  // ==========================================================
   // Configurações
   // ==========================================================
   function telaConfig() {
@@ -1325,7 +1658,7 @@
       const hist = ativs.slice().sort(function (a, b) { return String(b.criado_em).localeCompare(String(a.criado_em)); }).map(function (a) { return {
         'Lead': nomeLead[a.lead_id] || '', 'Data': dt(a.criado_em), 'Tipo': NOME_TIPO[a.tipo] || a.tipo, 'Registro': a.texto }; });
       const clientes = S.clientes.map(function (c) { const feitas = c.reunioes.filter(function (r) { return r.realizada; }).length; return {
-        'Nome': c.nome, 'Situação': { ativo: 'Em atendimento', pausado: 'Pausado', encerrado: 'Encerrado' }[c.situacao] || c.situacao, 'Profissão': c.profissao || '',
+        'Nome': c.nome, 'Situação': { ativo: 'Em atendimento', pausado: 'Pausado', encerrado: 'Encerrado', cancelado: 'Cancelado' }[c.situacao] || c.situacao, 'Profissão': c.profissao || '',
         'WhatsApp': c.whatsapp || '', 'E-mail': c.email || '', 'Início': dd(c.inicio), 'Valor mensal (R$)': c.valor_mensal == null ? '' : Number(c.valor_mensal),
         'Encontros realizados': feitas + ' de ' + c.reunioes.length, 'Como iniciamos': c.como_iniciamos || '', 'Onde estamos': c.onde_estamos || '',
         'Para onde vamos': c.para_onde_vamos || '', 'Anotações internas': c.observacoes || '', 'Link da jornada': c.ativo ? linkDoCliente(c.token) : '(desligado)' }; });

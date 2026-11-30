@@ -184,3 +184,35 @@ begin
 end $$;
 revoke all on function public.novo_lead(text,text,text,text,text,text,text,text,text) from public;
 grant execute on function public.novo_lead(text,text,text,text,text,text,text,text,text) to anon, authenticated;
+
+-- =============================================================
+-- Metas e Resultados (aplicado em 30/11/2026)
+-- =============================================================
+-- Histórico de etapas do funil (preenchido automaticamente)
+create table if not exists public.etapas_historico (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null references auth.users(id) on delete cascade,
+  lead_id uuid not null references public.leads(id) on delete cascade,
+  etapa text not null,
+  em timestamptz not null default now()
+);
+alter table public.etapas_historico enable row level security;
+create policy "dona" on public.etapas_historico for select to authenticated using (owner_id = (select auth.uid()));
+-- gatilho leads_historico -> public.registrar_etapa() (insert e mudança de etapa)
+
+alter table public.leads add column if not exists diagnostico_realizado boolean not null default false;
+alter table public.clientes add column if not exists encerrado_em date;
+-- clientes.situacao: ativo | pausado | encerrado | cancelado (encerrado_em preenchido sozinho)
+
+create table if not exists public.metas (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  nome text not null, novos_mes int not null, valor_mensal numeric(12,2) not null, permanencia int not null,
+  tx_lead_reuniao numeric(5,2) not null, tx_reuniao_diag numeric(5,2) not null, tx_diag_proposta numeric(5,2) not null, tx_proposta_ganho numeric(5,2) not null,
+  marketing numeric(12,2) not null default 0, custo_fixo numeric(12,2) not null default 0, impostos_pct numeric(5,2) not null default 0, custo_ferramenta numeric(12,2) not null default 0,
+  ativa boolean not null default true, created_at timestamptz not null default now(), updated_at timestamptz not null default now()
+);
+create unique index if not exists metas_uma_ativa on public.metas (owner_id) where ativa;
+alter table public.metas enable row level security;
+create policy "dona" on public.metas for all to authenticated using (owner_id = (select auth.uid())) with check (owner_id = (select auth.uid()));
+-- função public.nova_meta(jsonb): desativa a meta ativa e cria a nova
