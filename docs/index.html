@@ -1183,7 +1183,7 @@
         '<label class="toggle"><input type="checkbox" data-r="realizada"' + (r.realizada ? ' checked' : '') + '> Realizado</label>' +
         '<button class="icone abrir" type="button" aria-label="Detalhes do encontro ' + (i + 1) + '" aria-expanded="' + (r._aberta ? 'true' : 'false') + '">' + IC.seta + '</button></div>' +
         '<div class="r-corpo">' +
-          '<label class="campo">O que decidimos<textarea data-r="resumo" rows="4">' + J.esc(r.resumo || '') + '</textarea></label>' +
+          '<label class="campo">O que decidimos <small>(uma decisão por linha)</small><textarea data-r="resumo" rows="4">' + J.esc(r.resumo || '') + '</textarea></label>' +
           '<label class="campo">Combinados até o próximo encontro <small>(um por linha)</small><textarea data-r="combinados" rows="4">' + J.esc(r.combinados || '') + '</textarea></label>' +
           '<div class="r-pe">' + (g && !r.realizada ? '<a class="gbtn" href="' + g + '" target="_blank" rel="noopener">' + IC.cal + 'Pôr na Agenda do Google</a>' : '') + '<button class="remover" type="button">Remover este encontro</button></div>' +
         '</div></div>';
