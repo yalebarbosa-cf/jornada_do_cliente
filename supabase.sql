@@ -89,18 +89,20 @@ create index if not exists atividades_lead on public.atividades (lead_id, criado
 -- Datas de atualização -----------------------------------------
 create or replace function public.tocar_updated_at() returns trigger
 language plpgsql set search_path = public as $$
+begin new.updated_at = now(); return new; end $$;
+
+create or replace function public.tocar_etapa_lead() returns trigger
+language plpgsql set search_path = public as $$
 begin
   new.updated_at = now();
-  if tg_table_name = 'leads' and new.etapa is distinct from old.etapa then
-    new.etapa_desde = now();
-  end if;
+  if new.etapa is distinct from old.etapa then new.etapa_desde = now(); end if;
   return new;
 end $$;
 
 drop trigger if exists clientes_updated on public.clientes;
 create trigger clientes_updated before update on public.clientes for each row execute function public.tocar_updated_at();
 drop trigger if exists leads_updated on public.leads;
-create trigger leads_updated before update on public.leads for each row execute function public.tocar_updated_at();
+create trigger leads_updated before update on public.leads for each row execute function public.tocar_etapa_lead();
 
 create or replace function public.tocar_cliente_pela_reuniao() returns trigger
 language plpgsql security definer set search_path = public as $$
