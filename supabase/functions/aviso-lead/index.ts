@@ -1,4 +1,4 @@
-// Envia a notificação de "lead novo" para os aparelhos da Yali.
+// Envia a notificação de "lead novo" para os aparelhos da Yale.
 // GET  -> devolve a chave pública de notificações (criada aqui mesmo na primeira vez)
 // POST -> chamado pelo banco quando entra um lead pelo formulário (protegido por x-aviso-token)
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";

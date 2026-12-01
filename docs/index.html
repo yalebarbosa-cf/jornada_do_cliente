@@ -890,7 +890,7 @@
     const saud = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
 
     app.innerHTML =
-      '<div class="cab"><div><div class="eyebrow">' + J.fmtLonga(hoje) + '</div><h1>' + saud + ', Yali.</h1>' +
+      '<div class="cab"><div><div class="eyebrow">' + J.fmtLonga(hoje) + '</div><h1>' + saud + ', Yale.</h1>' +
         '<p>' + (function () { const n = semana.filter(function (c) { return c.data === hoje; }).length; return n ? 'Você tem ' + n + (n === 1 ? ' compromisso hoje.' : ' compromissos hoje.') : 'Nenhum compromisso marcado para hoje.'; })() + '</p></div>' +
         '<div class="cab-acoes"><button class="btn ghost small" id="bNovoLead">' + IC.mais + 'Novo lead</button><button class="btn small" id="bNovoCli">' + IC.mais + 'Novo cliente</button></div></div>' +
       '<div class="kpis">' +
