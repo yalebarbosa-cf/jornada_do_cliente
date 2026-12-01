@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Painel YB">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#1b1f27">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,7 +78,7 @@
   @media (max-width: 860px) {
     body.lat-on, body.lat-on.lat-rec { --lat-w: 0px; }
     .layout { grid-template-columns: minmax(0, 1fr); }
-    .lateral { position: fixed; left: 0; top: 0; bottom: 0; width: 272px !important; transform: translateX(-100%); transition: transform .3s var(--ease); box-shadow: 0 0 40px rgba(27,31,39,.25); z-index: 70; }
+    .lateral { position: fixed; left: 0; top: 0; bottom: 0; padding-top: calc(18px + env(safe-area-inset-top, 0px)); padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 272px !important; transform: translateX(-100%); transition: transform .3s var(--ease); box-shadow: 0 0 40px rgba(27,31,39,.25); z-index: 70; }
     body.lat-aberta .lateral { transform: none; }
     body.lat-aberta .veu { display: block; position: fixed; inset: 0; background: rgba(27,31,39,.4); z-index: 65; }
     .recolher { display: none !important; }
@@ -86,8 +86,10 @@
     body.lat-rec .lat-mono { display: none; }
     body.lat-rec .lat-topo { flex-direction: row; }
     body.lat-rec .lat-item { justify-content: flex-start; padding: 10px 12px; }
-    .topo-m { display: flex; position: sticky; top: 0; z-index: 30; align-items: center; gap: 10px; padding: 10px 12px; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .topo-m { display: flex; position: sticky; top: 0; z-index: 30; align-items: center; gap: 10px; padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
     .topo-m img { height: 30px; width: auto; display: block; }
+    #bMenu { width: 46px; height: 46px; margin-left: -4px; }
+    #bMenu svg { width: 24px; height: 24px; }
   }
 
   h1 { font-size: clamp(30px, 4vw, 42px); line-height: 1.12; }
@@ -120,7 +122,7 @@
   .vazio { color: var(--ink-soft); font-size: 14.5px; padding: 8px 0; }
 
   /* Login */
-  .login { min-height: calc(100vh - 80px); display: grid; place-items: center; padding-top: 24px; }
+  .login { min-height: calc(100vh - 80px); display: grid; place-items: center; padding-top: calc(24px + env(safe-area-inset-top, 0px)); }
   .login-card { width: min(100%, 420px); background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 34px 28px; display: grid; gap: 18px; }
   .erro { color: var(--danger); font-size: 14px; }
 
