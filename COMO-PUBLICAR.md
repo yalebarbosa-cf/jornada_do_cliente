@@ -41,3 +41,11 @@ fetch('https://byttjbmmifhqmcgtoadz.supabase.co/rest/v1/rpc/novo_lead', {
   })
 });
 ```
+
+## App no iPhone e notificação de lead novo
+Os formulários das páginas (advogadas, médicas, psicólogas) já mandam uma cópia de cada lead para o Funil.
+Para receber o aviso no celular:
+1. No iPhone, abra `https://yalebarbosa-cf.github.io/jornada_do_cliente/` no **Safari** e faça login.
+2. Toque em **Compartilhar** > **Adicionar à Tela de Início**.
+3. Abra o painel pelo novo ícone (YB), vá em **Configurações** > **Ativar notificações neste aparelho** e toque em **Permitir**.
+Leads criados por você dentro do painel não geram aviso; só os que chegam pelos formulários.

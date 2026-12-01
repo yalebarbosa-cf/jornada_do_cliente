@@ -221,3 +221,42 @@ create policy "dona" on public.metas for all to authenticated using (owner_id = 
 alter table public.metas add column if not exists tx_conversao numeric(5,2);  -- % de leads que viram clientes
 -- as 4 taxas por etapa ficaram opcionais (tx_lead_reuniao, tx_reuniao_diag, tx_diag_proposta, tx_proposta_ganho)
 -- public.nova_meta(jsonb) grava: nome, novos_mes, valor_mensal, permanencia, tx_conversao, marketing, custo_fixo, impostos_pct, custo_ferramenta
+
+-- =============================================================
+-- Notificação de lead novo no celular (aplicado em 01/12/2026)
+-- Função de borda: supabase/functions/aviso-lead (verify_jwt = false; protegida por x-aviso-token)
+-- =============================================================
+create extension if not exists pg_net with schema extensions;
+
+create table if not exists public.app_segredos (nome text primary key, valor text not null);
+alter table public.app_segredos enable row level security;
+revoke all on public.app_segredos from anon, authenticated;
+insert into public.app_segredos (nome, valor) values ('aviso_token', encode(extensions.gen_random_bytes(24), 'hex')) on conflict (nome) do nothing;
+-- as chaves vapid_publica / vapid_privada são criadas pela própria função na primeira chamada
+
+create table if not exists public.push_inscricoes (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  endpoint text not null unique, p256dh text not null, auth text not null,
+  aparelho text, created_at timestamptz not null default now()
+);
+alter table public.push_inscricoes enable row level security;
+create policy "dona" on public.push_inscricoes for all to authenticated
+  using (owner_id = (select auth.uid())) with check (owner_id = (select auth.uid()));
+
+create or replace function public.avisar_lead_novo() returns trigger
+language plpgsql security definer set search_path = public, extensions as $$
+declare v_token text;
+begin
+  if auth.uid() is not null then return new; end if;  -- lead criado no painel não gera aviso
+  select valor into v_token from public.app_segredos where nome = 'aviso_token';
+  if v_token is null then return new; end if;
+  perform net.http_post(
+    url := 'https://byttjbmmifhqmcgtoadz.supabase.co/functions/v1/aviso-lead',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-aviso-token', v_token),
+    body := jsonb_build_object('owner_id', new.owner_id, 'nome', new.nome, 'origem', new.origem, 'renda', new.renda_faixa));
+  return new;
+exception when others then return new;
+end $$;
+revoke all on function public.avisar_lead_novo() from public, anon, authenticated;
+create trigger leads_aviso_novo after insert on public.leads for each row execute function public.avisar_lead_novo();

@@ -6,6 +6,13 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Painel | Yale Barbosa</title>
 <link rel="icon" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Painel YB">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1b1f27">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap">
@@ -587,7 +594,8 @@
       async novoToken(id) { const c = ler().clientes.find(function (x) { return x.id === id; }); c.token = uuid(); gravar(); return c.token; },
       async salvarConfig(c) { ler().config = Object.assign({}, c); gravar(); },
       async todasAtividades() { return copia(ler().atividades); },
-      async trocarSenha() {}
+      async trocarSenha() {},
+      async salvarInscricao() {}
     };
   } else {
     const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
@@ -645,7 +653,8 @@
       async excluirMeta(id) { ok(await sb.from('metas').delete().eq('id', id)); },
       async trocarSenha(nova) { const r = await sb.auth.updateUser({ password: nova }); if (r.error) throw r.error; },
       async todasAtividades() { return ok(await sb.from('atividades').select('*').order('criado_em', { ascending: false })) || []; },
-      async salvarConfig(c) { ok(await sb.from('configuracoes').upsert(vazioNulo({ owner_id: uid, google_agenda: c.google_agenda || '', whatsapp: c.whatsapp || '' }))); }
+      async salvarConfig(c) { ok(await sb.from('configuracoes').upsert(vazioNulo({ owner_id: uid, google_agenda: c.google_agenda || '', whatsapp: c.whatsapp || '' }))); },
+      async salvarInscricao(s, aparelho) { const j = s.toJSON(); ok(await sb.from('push_inscricoes').upsert({ owner_id: uid, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, aparelho: aparelho }, { onConflict: 'endpoint' })); }
     };
   }
 
@@ -1700,9 +1709,11 @@
       '<label class="campo">WhatsApp de atendimento <small>(aparece como botão na página do cliente)</small><input type="tel" name="whatsapp" value="' + J.esc(c.whatsapp || '') + '" placeholder="5581999999999"></label>' +
       '<p class="suave pequeno">A agenda só aparece no painel quando você está conectada à sua conta Google neste navegador. Ela não fica visível para mais ninguém.</p>' +
       (DEMO ? '' : '<div style="border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px"><b>Trocar senha</b><div style="display:flex;gap:10px;flex-wrap:wrap"><input type="password" id="novaSenha" autocomplete="new-password" placeholder="Nova senha (mín. 8 caracteres)" style="flex:1 1 220px"><button type="button" class="btn ghost small" id="bSenha">Trocar</button></div></div>') +
+      '<div style="border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px"><b>Notificações de lead novo</b><span class="suave pequeno" id="notifInfo">Receba um aviso neste aparelho sempre que alguém preencher um formulário de diagnóstico.</span><div><button type="button" class="btn ghost small" id="bNotif">Ativar notificações neste aparelho</button></div></div>' +
       '<div style="border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px"><b>Cópia de segurança</b><span class="suave pequeno">Baixa uma planilha com leads, histórico, clientes e encontros. Guarde uma cópia de vez em quando.</span><div><button type="button" class="btn ghost small" id="bExportar">' + IC.baixar + 'Exportar dados (Excel)</button></div></div>' +
       '<div><button class="btn" type="submit">Salvar configurações</button></div></form>';
     $('bExportar').onclick = exportar;
+    prepararNotificacoes();
     if ($('bSenha')) $('bSenha').onclick = async function () {
       const v = $('novaSenha').value;
       if (v.length < 8) return toast('A senha precisa ter pelo menos 8 caracteres.');
@@ -1717,6 +1728,55 @@
       } catch (err) { toast('Erro: ' + (err.message || err)); }
     };
   }
+
+  // ==========================================================
+  // Notificações de lead novo (app na tela inicial)
+  // ==========================================================
+  const AVISO_URL = (cfg.SUPABASE_URL || '') + '/functions/v1/aviso-lead';
+  const instalado = function () { return window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches); };
+  const ehIOS = function () { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); };
+  function chaveBytes(b64) { const p = b64.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64.length + 3) % 4); return Uint8Array.from(atob(p), function (c) { return c.charCodeAt(0); }); }
+
+  async function prepararNotificacoes() {
+    const b = $('bNotif'), info = $('notifInfo');
+    if (!b) return;
+    if (DEMO) { b.disabled = true; info.textContent = 'Disponível só no painel real, com login.'; return; }
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+      b.disabled = true;
+      info.textContent = ehIOS() && !instalado()
+        ? 'No iPhone: abra o painel no Safari, toque em Compartilhar e em "Adicionar à Tela de Início". Depois abra pelo ícone e volte aqui.'
+        : 'Este navegador não recebe notificações.';
+      return;
+    }
+    try {
+      const reg = await navigator.serviceWorker.getRegistration();
+      const s = reg && await reg.pushManager.getSubscription();
+      if (s && Notification.permission === 'granted') { b.textContent = 'Notificações ativas · enviar de novo'; info.textContent = 'Este aparelho já recebe os avisos de lead novo.'; }
+    } catch (e) {}
+    b.onclick = ativarNotificacoes;
+  }
+
+  async function ativarNotificacoes() {
+    const b = $('bNotif'), info = $('notifInfo');
+    b.disabled = true; b.textContent = 'Ativando…';
+    try {
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') throw new Error('Você não autorizou as notificações. Para mudar: Ajustes do iPhone > Notificações > Painel YB.');
+      const reg = await navigator.serviceWorker.register('sw.js');
+      await navigator.serviceWorker.ready;
+      const r = await fetch(AVISO_URL).then(function (x) { return x.json(); });
+      if (!r.chave_publica) throw new Error('Não consegui buscar a chave de notificações.');
+      let s = await reg.pushManager.getSubscription();
+      if (!s) s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chaveBytes(r.chave_publica) });
+      await api.salvarInscricao(s, (ehIOS() ? 'iPhone' : 'Outro aparelho') + ' · ' + new Date().toLocaleDateString('pt-BR'));
+      b.textContent = 'Notificações ativas · enviar de novo'; info.textContent = 'Pronto. Quando entrar um lead pelo formulário, você recebe um aviso aqui.';
+      toast('Notificações ativadas neste aparelho.');
+    } catch (e) {
+      b.textContent = 'Ativar notificações neste aparelho'; info.textContent = e.message || String(e);
+    }
+    b.disabled = false;
+  }
+  if (!DEMO && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 
   // ==========================================================
   // Exportar dados
