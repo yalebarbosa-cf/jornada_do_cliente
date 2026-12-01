@@ -1077,6 +1077,17 @@
               : '<button class="btn ghost small" id="bReabrir">Reabrir no funil</button>')) +
         '</div></div>' +
       '<div class="lead-grid"><div>' +
+        '<div class="bloco"><h2>Dados</h2><div class="grade" style="margin-top:12px">' +
+          '<label class="campo cheio">Nome<input type="text" data-l="nome" value="' + J.esc(l.nome) + '"></label>' +
+          '<label class="campo">WhatsApp<input type="tel" data-l="whatsapp" value="' + J.esc(l.whatsapp || '') + '"></label>' +
+          '<label class="campo">E-mail<input type="email" data-l="email" value="' + J.esc(l.email || '') + '"></label>' +
+          '<label class="campo">Profissão<input type="text" data-l="profissao" list="profs" value="' + J.esc(l.profissao || '') + '"></label>' +
+          '<label class="campo">Origem<input type="text" data-l="origem" list="origens" value="' + J.esc(l.origem || '') + '"></label>' +
+          '<label class="campo">Renda mensal<input type="text" data-l="renda_faixa" value="' + J.esc(l.renda_faixa || '') + '"></label>' +
+          '<label class="campo">Quando quer começar<input type="text" data-l="quando_comecar" value="' + J.esc(l.quando_comecar || '') + '"></label>' +
+          '<label class="campo">Momento financeiro<input type="text" data-l="momento" value="' + J.esc(l.momento || '') + '"></label>' +
+          '<label class="campo">Proposta (R$/mês)<input type="text" inputmode="decimal" data-l="valor_proposta" value="' + J.esc(l.valor_proposta == null ? '' : String(l.valor_proposta).replace('.', ',')) + '"></label>' +
+        '</div>' + listasSugestao() + '<div class="acoes-link"><button class="remover" type="button" id="bExcluirLead">Excluir lead</button></div></div>' +
         '<div class="bloco"><h2>Momento e motivo</h2><p class="sub">O momento de vida, a dor, o objetivo e o que levou a buscar o planejamento.</p>' +
           '<textarea data-l="motivo" rows="5">' + J.esc(l.motivo || '') + '</textarea></div>' +
         '<div class="bloco"><h2>Histórico de contatos</h2>' +
@@ -1094,17 +1105,6 @@
           '<label class="campo">Diagnóstico<input type="datetime-local" data-l="diagnostico_em" value="' + J.tsParaInput(l.diagnostico_em) + '"></label>' +
           '<label class="marca cheio"><input type="checkbox" id="diagFeito"' + (l.diagnostico_realizado ? ' checked' : '') + '> Diagnóstico realizado <span class="suave">(conta na meta do mês)</span></label>' +
         '</div>' + (diag.data ? '<p style="margin-top:12px"><a class="gbtn" href="' + J.linkGoogle('Diagnóstico · ' + l.nome, diag.data, diag.hora, 60, l.motivo || '') + '" target="_blank" rel="noopener">' + IC.cal + 'Pôr o diagnóstico na Agenda do Google</a></p>' : '') + '</div>' +
-        '<div class="bloco"><h2>Dados</h2><div class="grade" style="margin-top:12px">' +
-          '<label class="campo cheio">Nome<input type="text" data-l="nome" value="' + J.esc(l.nome) + '"></label>' +
-          '<label class="campo">WhatsApp<input type="tel" data-l="whatsapp" value="' + J.esc(l.whatsapp || '') + '"></label>' +
-          '<label class="campo">E-mail<input type="email" data-l="email" value="' + J.esc(l.email || '') + '"></label>' +
-          '<label class="campo">Profissão<input type="text" data-l="profissao" list="profs" value="' + J.esc(l.profissao || '') + '"></label>' +
-          '<label class="campo">Origem<input type="text" data-l="origem" list="origens" value="' + J.esc(l.origem || '') + '"></label>' +
-          '<label class="campo">Renda mensal<input type="text" data-l="renda_faixa" value="' + J.esc(l.renda_faixa || '') + '"></label>' +
-          '<label class="campo">Quando quer começar<input type="text" data-l="quando_comecar" value="' + J.esc(l.quando_comecar || '') + '"></label>' +
-          '<label class="campo">Momento financeiro<input type="text" data-l="momento" value="' + J.esc(l.momento || '') + '"></label>' +
-          '<label class="campo">Proposta (R$/mês)<input type="text" inputmode="decimal" data-l="valor_proposta" value="' + J.esc(l.valor_proposta == null ? '' : String(l.valor_proposta).replace('.', ',')) + '"></label>' +
-        '</div>' + listasSugestao() + '<div class="acoes-link"><button class="remover" type="button" id="bExcluirLead">Excluir lead</button></div></div>' +
       '</div></div>';
 
     camada.innerHTML = '<div class="barra"><div class="wrap"><span class="info" id="infoSalvar">Tudo salvo</span><button class="btn" id="salvar">Salvar alterações</button></div></div>';
