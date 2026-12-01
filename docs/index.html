@@ -163,6 +163,11 @@
   .tipo.encontro { background: color-mix(in srgb, var(--coin) 30%, var(--card)); color: var(--night); }
   .tipo.diagnostico { background: var(--night); color: var(--coin); }
   .tipo.followup { background: var(--paper-2); color: var(--ink); }
+  .tipo.et-novo { background: var(--paper-2); color: var(--ink); }
+  .tipo.et-contato { background: color-mix(in srgb, var(--coin) 22%, var(--card)); color: var(--night); }
+  .tipo.et-diagnostico { background: var(--night); color: var(--coin); }
+  .tipo.et-proposta { background: var(--coin); color: var(--night); }
+  .tipo.et-followup { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--coin); }
   .gbtn { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--ink); text-decoration: none; padding: 7px 10px; border-radius: 10px; border: 1.5px solid var(--line); white-space: nowrap; }
   .gbtn:hover { border-color: var(--coin); }
   .gbtn svg { width: 14px; height: 14px; }
@@ -826,12 +831,12 @@
       if (J.ETAPAS_ABERTAS.indexOf(l.etapa) < 0) return;
       if (l.diagnostico_em) {
         const p = J.partesTs(l.diagnostico_em);
-        out.push({ tipo: 'diagnostico', rotulo: 'Diagnóstico', data: p.data, hora: p.hora, titulo: l.nome, sub: 'Reunião de diagnóstico', href: '#lead-' + l.id,
+        out.push({ tipo: 'et-' + l.etapa, rotulo: J.nomeEtapa(l.etapa), data: p.data, hora: p.hora, titulo: l.nome, sub: 'Reunião de diagnóstico', href: '#lead-' + l.id,
           google: J.linkGoogle('Diagnóstico · ' + l.nome, p.data, p.hora, 60, l.motivo || '') });
       }
       if (l.proximo_passo_data) {
-        out.push({ tipo: 'followup', rotulo: 'Follow-up', data: l.proximo_passo_data, hora: '', titulo: l.nome, sub: l.proximo_passo || 'Retomar contato', href: '#lead-' + l.id,
-          google: J.linkGoogle('Follow-up · ' + l.nome, l.proximo_passo_data, '', 0, l.proximo_passo || '') });
+        out.push({ tipo: 'et-' + l.etapa, rotulo: J.nomeEtapa(l.etapa), data: l.proximo_passo_data, hora: '', titulo: l.nome, sub: 'Próximo passo: ' + (l.proximo_passo || 'retomar contato'), href: '#lead-' + l.id,
+          google: J.linkGoogle('Próximo passo · ' + l.nome, l.proximo_passo_data, '', 0, l.proximo_passo || '') });
       }
     });
     out.sort(function (a, b) { return (a.data + (a.hora || '99')).localeCompare(b.data + (b.hora || '99')); });
@@ -870,7 +875,7 @@
 
     const atencao = [];
     abertos.forEach(function (l) {
-      if (l.proximo_passo_data && l.proximo_passo_data < hoje) atencao.push({ urg: true, t: l.nome, s: 'Follow-up atrasado: ' + (l.proximo_passo || 'retomar contato'), q: J.fmtCurta(l.proximo_passo_data), href: '#lead-' + l.id });
+      if (l.proximo_passo_data && l.proximo_passo_data < hoje) atencao.push({ urg: true, t: l.nome, s: J.nomeEtapa(l.etapa) + ' · próximo passo atrasado: ' + (l.proximo_passo || 'retomar contato'), q: J.fmtCurta(l.proximo_passo_data), href: '#lead-' + l.id });
       if (l.etapa === 'novo') {
         const dias = J.diasEntre(J.iso(new Date(l.created_at)), hoje);
         atencao.push({ urg: dias >= 2, t: l.nome, s: 'Novo lead aguardando o primeiro contato' + (l.origem ? ' · ' + l.origem : ''), q: dias === 0 ? 'hoje' : 'há ' + dias + (dias === 1 ? ' dia' : ' dias'), href: '#lead-' + l.id });
@@ -907,7 +912,7 @@
             return '<li><a href="' + a.href + '"><span class="p' + (a.urg ? ' urg' : '') + '"></span><span><b>' + J.esc(a.t) + '</b><span class="s">' + J.esc(a.s) + '</span></span><span class="q">' + J.esc(a.q) + '</span></a></li>';
           }).join('') + '</ul>' : '<p class="vazio">Tudo em dia. Nenhuma pendência no funil ou nos encontros.</p>') +
         '</div>' +
-        '<div class="bloco"><div class="bloco-cab"><h2>Próximos 7 dias</h2><a href="#agenda">Ver agenda</a></div>' + htmlDias(semana, 'Nenhum encontro, diagnóstico ou follow-up nos próximos 7 dias.') + '</div>' +
+        '<div class="bloco"><div class="bloco-cab"><h2>Próximos 7 dias</h2><a href="#agenda">Ver agenda</a></div>' + htmlDias(semana, 'Nenhum encontro, diagnóstico ou próximo passo nos próximos 7 dias.') + '</div>' +
       '</div><div>' +
         '<div class="bloco"><div class="bloco-cab"><h2>Funil comercial</h2><a href="#funil">Abrir funil</a></div><div class="barras">' +
           J.ETAPAS_ABERTAS.map(function (e) {
@@ -950,7 +955,7 @@
       '<div class="agenda-grid"><div class="bloco"><div class="bloco-cab"><h2>Agenda do Google</h2>' +
         (email && !DEMO ? '<div class="modos">' + [['WEEK', 'Semana'], ['MONTH', 'Mês'], ['AGENDA', 'Lista']].map(function (m) { return '<button data-m="' + m[0] + '" class="' + (m[0] === modoAgenda ? 'on' : '') + '">' + m[1] + '</button>'; }).join('') + '</div>' : '') +
         '</div>' + google + '</div>' +
-      '<div><div class="bloco"><div class="bloco-cab"><h2>Do painel</h2></div><p class="sub" style="margin-top:-6px">Encontros, diagnósticos e follow-ups dos próximos 30 dias. Use "Google" para levar para a sua agenda.</p>' +
+      '<div><div class="bloco"><div class="bloco-cab"><h2>Do painel</h2></div><p class="sub" style="margin-top:-6px">Encontros, diagnósticos e próximos passos dos leads nos próximos 30 dias. Use "Google" para levar para a sua agenda.</p>' +
         htmlDias(itens, 'Nada marcado nos próximos 30 dias.') + '</div>' +
         (atrasados.length ? '<div class="bloco"><div class="bloco-cab"><h2>Ficaram para trás</h2></div><div class="lista-simples" style="margin-top:0">' + atrasados.slice(-8).reverse().map(function (c) {
           return '<a href="' + c.href + '"><span><span class="tipo ' + c.tipo + '">' + c.rotulo + '</span>' + J.esc(c.titulo) + '</span><span class="suave">' + J.fmtCurta(c.data) + '</span></a>';
