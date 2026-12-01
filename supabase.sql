@@ -216,3 +216,8 @@ create unique index if not exists metas_uma_ativa on public.metas (owner_id) whe
 alter table public.metas enable row level security;
 create policy "dona" on public.metas for all to authenticated using (owner_id = (select auth.uid())) with check (owner_id = (select auth.uid()));
 -- função public.nova_meta(jsonb): desativa a meta ativa e cria a nova
+
+-- Metas: taxa de conversão única (01/12/2026)
+alter table public.metas add column if not exists tx_conversao numeric(5,2);  -- % de leads que viram clientes
+-- as 4 taxas por etapa ficaram opcionais (tx_lead_reuniao, tx_reuniao_diag, tx_diag_proposta, tx_proposta_ganho)
+-- public.nova_meta(jsonb) grava: nome, novos_mes, valor_mensal, permanencia, tx_conversao, marketing, custo_fixo, impostos_pct, custo_ferramenta

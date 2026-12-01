@@ -300,11 +300,11 @@
   .kpis.sete { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 16px; }
   .kpi.verde { background: var(--ok); border-color: var(--ok); color: #fff; }
   .kpi.verde .l { color: #E3F0E6; } .kpi.verde .s { color: #D2E6D7; }
-  .leads-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: center; background: var(--night); color: var(--on-night); border-radius: 22px; padding: 22px 26px; margin-bottom: 16px; }
-  .leads-card .lc-n { font: 500 56px/1 var(--display); color: var(--coin); min-width: 70px; text-align: center; }
-  .leads-card .l { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--coin); }
-  .leads-card p { margin-top: 6px; font-size: 15.5px; }
-  .leads-card b { color: #fff; }
+  .leads-card { background: color-mix(in srgb, var(--coin) 14%, var(--card)); border: 1px solid color-mix(in srgb, var(--coin) 55%, var(--line)); border-radius: 18px; padding: 20px 26px; margin-bottom: 16px; }
+  .leads-card .lc-n { font: 500 34px/1.2 var(--display); color: var(--gold); margin-top: 6px; }
+  .leads-card .l { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--ink-soft); }
+  .leads-card p { margin-top: 4px; font-size: 14.5px; color: var(--ink-soft); }
+  .leads-card b { color: var(--ink); }
   .lc-funil { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 12px; font-size: 13px; color: var(--on-night-soft); align-items: center; }
   .lc-funil b { color: var(--coin); margin-left: 3px; }
   .lc-funil i { font-style: normal; opacity: .6; }
@@ -312,9 +312,39 @@
   .lg-bar { width: 12px; height: 12px; border-radius: 3px; background: var(--coin); }
   .lg-lin { width: 18px; height: 3px; border-radius: 2px; background: var(--night); margin-left: 10px; }
   .grafico { width: 100%; height: auto; display: block; }
-  .gr-grade { stroke: var(--line); stroke-width: 1; }
+  .gr-grade { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+  .gr-box { position: relative; margin-top: 10px; }
+  .gr-tit { font-family: var(--body); font-size: 15.5px !important; font-weight: 600; }
+  .gr-hit { fill: transparent; cursor: crosshair; }
+  .gr-cursor { stroke: var(--ink-soft); stroke-width: 1; }
+  .gr-tip { position: absolute; top: 18px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; box-shadow: 0 12px 28px -14px rgba(27,31,39,.4); display: grid; gap: 6px; font-size: 13.5px; pointer-events: none; min-width: 190px; z-index: 2; }
+  .gr-tip .t-pl { color: var(--gold); font-weight: 600; }
+  .gr-tip .t-cl { color: var(--night); }
+  .legenda.c { justify-content: center; margin-top: 6px; }
+  .metas-cards .kpi.c { text-align: center; display: grid; justify-items: center; gap: 2px; padding: 18px 16px; }
+  .kic { width: 22px; height: 22px; color: var(--gold); }
+  .kic svg { width: 22px; height: 22px; }
+  .kic.verde { color: var(--ok); }
+  .metas-cards .l2 { font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+  .metas-cards .v { font-family: var(--body); font-weight: 700; font-size: clamp(22px, 2.4vw, 26px); margin-top: 2px; }
+  .metas-cards .v.verde { color: var(--ok); }
+  .metas-cards .v.neg { color: var(--danger); }
+  .th-info { display: inline-flex; align-items: center; gap: 4px; cursor: help; }
+  .th-info svg { width: 14px; height: 14px; }
+  .pontilhado { border-bottom: 1.5px dotted var(--ink-soft); cursor: help; }
+  .fm-linha.sem-meta .fm-barra span { background: color-mix(in srgb, var(--night) 35%, var(--line)); }
+  .meta-cab { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+  .meta-cab h2 { font-family: var(--body); font-weight: 700; font-size: 22px; }
+  .meta-cab p { font-size: 14.5px; margin-top: 2px; }
+  .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .passos span { height: 4px; border-radius: 999px; background: var(--line); }
+  .passos span.on { background: var(--coin); }
+  .campos-meta { display: grid; gap: 16px; }
+  .dica-campo { display: block; font-size: 12.5px; color: var(--ink-soft); font-weight: 400; margin-top: 2px; }
+  .tabela-wrap { border: 1px solid var(--line); border-radius: 18px; padding: 6px 10px; background: var(--card); }
+  .tabela-wrap { margin-top: 6px; }
   .gr-eixo { font: 500 11px var(--body); fill: var(--ink-soft); }
-  .gr-bar { fill: var(--coin); }
+  .gr-bar { fill: var(--coin); transition: opacity .2s; }
   .gr-bar:hover { fill: var(--gold); }
   .gr-lin { fill: none; stroke: var(--night); stroke-width: 2.5; stroke-linejoin: round; }
   .gr-pt { fill: var(--card); stroke: var(--night); stroke-width: 2; }
@@ -323,9 +353,10 @@
   .tab-proj th { text-align: right; font-size: 12px; font-weight: 600; color: var(--ink-soft); padding: 8px 10px; border-bottom: 1.5px solid var(--line); white-space: nowrap; }
   .tab-proj td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   .tab-proj th:first-child, .tab-proj td:first-child { text-align: left; }
-  .tab-proj tr:last-child td { font-weight: 600; border-bottom: 0; }
+  .tab-proj tr:last-child td { border-bottom: 0; }
   .tab-proj .neg { color: var(--danger); }
-  .tab-proj .pos { color: var(--ok); font-weight: 600; }
+  .tab-proj .pos { color: var(--ok); }
+  .tab-proj td.suave { color: var(--ink-soft); }
   .formula { font-size: 13px; color: var(--ink-soft); margin-top: 14px; }
   .fm { display: grid; gap: 14px; }
   .fm-linha { display: grid; grid-template-columns: 150px minmax(0, 1fr) 80px 200px; gap: 14px; align-items: center; font-size: 14.5px; }
@@ -533,7 +564,7 @@
         { id: uuid(), lead_id: leads[5].id, tipo: 'reuniao', texto: 'Diagnóstico feito. Foco em aposentadoria e proteção.', criado_em: ts(-6, 14) },
         { id: uuid(), lead_id: leads[5].id, tipo: 'email', texto: 'Proposta enviada.', criado_em: ts(-5, 10) }
       ];
-      const meta = { id: uuid(), nome: 'Meta ' + new Date().getFullYear(), novos_mes: 4, valor_mensal: 597, permanencia: 12, tx_lead_reuniao: 50, tx_reuniao_diag: 80, tx_diag_proposta: 70, tx_proposta_ganho: 40, marketing: 300, custo_fixo: 350, impostos_pct: 8, custo_ferramenta: 15, ativa: true, created_at: agora };
+      const meta = { id: uuid(), nome: 'Meta ' + new Date().getFullYear(), novos_mes: 2, valor_mensal: 597, permanencia: 12, tx_conversao: 10, marketing: 0, custo_fixo: 350, impostos_pct: 8, custo_ferramenta: 15, ativa: true, created_at: agora };
       return { leads: leads, clientes: clientes, atividades: atividades, historico: historicoDemo(leads), meta: meta, config: { google_agenda: '', whatsapp: '' } };
     }
     api = {
@@ -606,7 +637,7 @@
       async excluirCliente(id) { ok(await sb.from('clientes').delete().eq('id', id)); },
       async novoToken(id) { const t = uuid(); ok(await sb.from('clientes').update({ token: t }).eq('id', id)); return t; },
       async salvarMeta(m, nova) {
-        const campos = ['nome', 'novos_mes', 'valor_mensal', 'permanencia', 'tx_lead_reuniao', 'tx_reuniao_diag', 'tx_diag_proposta', 'tx_proposta_ganho', 'marketing', 'custo_fixo', 'impostos_pct', 'custo_ferramenta'];
+        const campos = ['nome', 'novos_mes', 'valor_mensal', 'permanencia', 'tx_conversao', 'marketing', 'custo_fixo', 'impostos_pct', 'custo_ferramenta'];
         const x = {}; campos.forEach(function (k) { x[k] = m[k]; });
         if (nova) ok(await sb.rpc('nova_meta', { p: x }));
         else ok(await sb.from('metas').update(x).eq('id', m.id));
@@ -1369,29 +1400,49 @@
   // Metas e Resultados
   // ==========================================================
   const META_CAMPOS = [
-    ['nome', 'Nome da meta', 'texto'], ['novos_mes', 'Novos clientes pagantes por mês', 'int'], ['valor_mensal', 'Valor mensal do planejamento (R$)', 'num'],
-    ['permanencia', 'Tempo médio de permanência (meses)', 'int'], ['tx_lead_reuniao', 'Lead → Reunião agendada (%)', 'pct'], ['tx_reuniao_diag', 'Reunião → Diagnóstico (%)', 'pct'],
-    ['tx_diag_proposta', 'Diagnóstico → Proposta (%)', 'pct'], ['tx_proposta_ganho', 'Proposta → Ganho (%)', 'pct'], ['marketing', 'Investimento mensal em marketing (R$)', 'num'],
-    ['custo_fixo', 'Custo fixo mensal (R$)', 'num'], ['impostos_pct', 'Impostos e taxas sobre a receita (%)', 'pct0'], ['custo_ferramenta', 'Custo de ferramenta por cliente ativo (R$)', 'num']
+    ['nome', 'Nome da meta', 'texto', 1, true], ['novos_mes', 'Quantos novos clientes pagantes por mês?', 'int', 1, true],
+    ['valor_mensal', 'Valor mensal do planejamento (R$)', 'num', 1, true], ['permanencia', 'Tempo médio de permanência (meses)', 'int', 1, true],
+    ['tx_conversao', 'Taxa de conversão de leads em clientes (%)', 'pct', 1, true], ['marketing', 'Investimento mensal em marketing (R$)', 'num', 1, false],
+    ['custo_fixo', 'Custo fixo mensal (R$)', 'num', 2, false], ['impostos_pct', 'Impostos e taxas sobre a receita (%)', 'pct', 2, false],
+    ['custo_ferramenta', 'Custo da ferramenta por cliente ativo (R$)', 'num', 2, false]
   ];
-  const ETAPAS_META = [['lead', 'Novo lead'], ['reuniao', 'Reunião agendada'], ['diag', 'Diagnóstico'], ['proposta', 'Proposta'], ['ganho', 'Ganho']];
-  const pctTxt = function (x, casas) { return x == null || !isFinite(x) ? '—' : (x * 100).toLocaleString('pt-BR', { maximumFractionDigits: casas == null ? 1 : casas }) + '%'; };
-  const moeda0 = function (v) { return (v < 0 ? '−' : '') + 'R$ ' + Math.round(Math.abs(v)).toLocaleString('pt-BR'); };
+  const DICA_CAMPO = {
+    tx_conversao: 'Em média, quantos % dos leads recebidos viram clientes pagantes? Mercado: 8% a 15%.',
+    marketing: 'Anúncios, conteúdo patrocinado, eventos.',
+    custo_fixo: 'Ex.: plataformas, contador, internet, telefone.',
+    impostos_pct: 'Percentual sobre a receita. Ex.: 8% (impostos + taxas de pagamento).',
+    custo_ferramenta: 'Ex.: Meu Vista ou Karppa por cliente ativo.'
+  };
+  const MESES_C = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+  const pctTxt = function (x, casas) { return x == null || !isFinite(x) ? '—' : (x * 100).toLocaleString('pt-BR', { minimumFractionDigits: casas == null ? 1 : casas, maximumFractionDigits: casas == null ? 1 : casas }) + '%'; };
+  const moeda = function (v) { return (v < 0 ? '−' : '') + 'R$ ' + Math.abs(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  const moedaK = function (v) { return 'R$ ' + (v >= 1000 ? (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + 'k' : Math.round(v)); };
+  const ICM = {
+    pessoas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>',
+    cifrao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5c-.8-1.4-2.6-2.3-5-2.3-2.8 0-4.6 1.4-4.6 3.4 0 4.6 9.8 2.5 9.8 7.3 0 2.1-2 3.6-5.2 3.6-2.6 0-4.5-1-5.4-2.6"/></svg>',
+    alta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
+  };
 
+  function txMeta(m) {
+    if (m.tx_conversao != null) return Number(m.tx_conversao) / 100;
+    const t = [m.tx_lead_reuniao, m.tx_reuniao_diag, m.tx_diag_proposta, m.tx_proposta_ganho];
+    return t.every(function (x) { return x != null; }) ? t.reduce(function (a, b) { return a * Number(b) / 100; }, 1) : null;
+  }
   function projetar(m) {
     const n = Number(m.novos_mes) || 0, v = Number(m.valor_mensal) || 0, p = Number(m.permanencia) || 1;
     const cf = Number(m.custo_ferramenta) || 0, fixo = Number(m.custo_fixo) || 0, imp = (Number(m.impostos_pct) || 0) / 100, mkt = Number(m.marketing) || 0;
+    const base = m.created_at ? new Date(m.created_at) : new Date();
     let acum = 0; const meses = [];
     for (let i = 1; i <= 12; i++) {
-      const ativos = Math.min(n * i, n * p), receita = ativos * v, ferr = ativos * cf, outras = fixo + imp * receita + mkt, res = receita - ferr - outras;
+      const ativos = Math.min(n * i, n * p), receita = ativos * v, ferr = ativos * cf, impostos = imp * receita, outras = fixo + impostos + mkt, res = receita - ferr - outras;
       acum += res;
-      meses.push({ mes: i, ativos: ativos, receita: receita, ferr: ferr, outras: outras, res: res, acum: acum, margem: receita ? res / receita : null });
+      const d = new Date(base.getFullYear(), base.getMonth() + i - 1, 1);
+      meses.push({ mes: i, rotulo: MESES_C[d.getMonth()], ano: d.getFullYear(), ativos: ativos, receita: receita, ferr: ferr, fixo: fixo, impostos: impostos, mkt: mkt, outras: outras, res: res, acum: acum, margem: receita ? res / receita : null });
     }
-    const t = [m.tx_lead_reuniao, m.tx_reuniao_diag, m.tx_diag_proposta, m.tx_proposta_ganho].map(function (x) { return (Number(x) || 0) / 100; });
-    const ok = t.every(function (x) { return x > 0; });
-    const ganho = n, proposta = ok ? Math.ceil(ganho / t[3]) : null, diag = ok ? Math.ceil(proposta / t[2]) : null, reuniao = ok ? Math.ceil(diag / t[1]) : null, lead = ok ? Math.ceil(reuniao / t[0]) : null;
+    const tx = txMeta(m);
     const ms = meses.filter(function (x) { return x.margem != null; }).map(function (x) { return x.margem; });
-    return { meses: meses, funil: { lead: lead, reuniao: reuniao, diag: diag, proposta: proposta, ganho: ganho }, taxas: t, conv: ok ? t[0] * t[1] * t[2] * t[3] : null,
+    return { meses: meses, tx: tx, leads: tx ? Math.ceil(n / tx) : null, ganhos: n,
       margemMedia: ms.length ? ms.reduce(function (a, b) { return a + b; }, 0) / ms.length : null };
   }
 
@@ -1436,21 +1487,24 @@
   function telaMetas() {
     const m = S.meta;
     const opcoesMes = []; const hoje = new Date();
-    for (let i = 0; i < 13; i++) { const d = new Date(hoje.getFullYear(), hoje.getMonth() - i, 1); const v = J.iso(d).slice(0, 7); const nm = J.fmtLonga(v + '-01').replace(/^1 de /, '').replace(' de ', ' '); opcoesMes.push('<option value="' + v + '"' + (v === mesMetas ? ' selected' : '') + '>' + nm.charAt(0).toUpperCase() + nm.slice(1) + '</option>'); }
+    for (let i = 0; i < 13; i++) {
+      const d = new Date(hoje.getFullYear(), hoje.getMonth() - i, 1); const v = J.iso(d).slice(0, 7);
+      const nm = J.fmtLonga(v + '-01').replace(/^1 de /, '').replace(' de ', ' ');
+      opcoesMes.push('<option value="' + v + '"' + (v === mesMetas ? ' selected' : '') + '>' + nm.charAt(0).toUpperCase() + nm.slice(1) + '</option>');
+    }
     let topo, proj = '';
     if (!m) {
       topo = '<div class="cab"><div><div class="eyebrow">Gestão do negócio</div><h1>Metas e Resultados</h1><p>Projete os próximos 12 meses e acompanhe o real contra a meta.</p></div></div>' +
-        '<div class="bloco vazio-meta"><h2>Nenhuma meta ativa</h2><p class="sub">Defina quantos clientes quer fechar por mês, o valor do planejamento e as taxas do seu funil. O painel calcula a projeção e quantos leads você precisa.</p><button class="btn" id="bNovaMeta">' + IC.mais + 'Criar meta</button></div>';
+        '<div class="bloco vazio-meta"><h2>Nenhuma meta ativa</h2><p class="sub">Defina quantos clientes quer fechar por mês, o valor do planejamento e a sua taxa de conversão. O painel calcula a projeção e quantos leads você precisa.</p><button class="btn" id="bNovaMeta">' + IC.mais + 'Criar meta</button></div>';
     } else {
-      const P = projetar(m); const u = P.meses[11];
-      topo = '<div class="cab"><div><div class="eyebrow">Gestão do negócio</div><h1>Metas e Resultados</h1><p>Meta ativa: <b>' + J.esc(m.nome) + '</b> · ' + m.novos_mes + ' novos clientes/mês a ' + J.fmtMoeda(m.valor_mensal) + '</p></div>' +
+      topo = '<div class="cab"><div><div class="eyebrow">Gestão do negócio</div><h1>Metas e Resultados</h1><p>Meta ativa: <b>' + J.esc(m.nome) + '</b> · ' + m.novos_mes + ' novo' + (m.novos_mes > 1 ? 's' : '') + ' cliente' + (m.novos_mes > 1 ? 's' : '') + '/mês a ' + moeda(Number(m.valor_mensal)) + '</p></div>' +
         '<div class="cab-acoes"><button class="btn ghost small" id="bEditarMeta">Editar</button><button class="btn ghost small" id="bExcluirMeta">Excluir</button><button class="btn small" id="bNovaMeta">' + IC.mais + 'Nova meta</button></div></div>';
-      proj = '<h2 class="sec-tit">Projeção de 12 meses</h2>' + htmlProjecao(P, m);
+      proj = '<h2 class="sec-tit">Projeção de 12 meses</h2>' + htmlProjecao(projetar(m), m);
     }
-    const R0 = realizado(mesMetas);
     app.innerHTML = topo + proj +
       '<div class="sec-linha"><h2 class="sec-tit">Acompanhamento do mês</h2><label class="mes-sel">Mês <select id="selMes">' + opcoesMes.join('') + '</select></label></div>' +
-      htmlAcompanhamento(R0, m ? projetar(m) : null);
+      htmlAcompanhamento(realizado(mesMetas), m ? projetar(m) : null);
+    ligarGrafico(app);
     $('bNovaMeta').onclick = function () { modalMeta(null); };
     if ($('bEditarMeta')) $('bEditarMeta').onclick = function () { modalMeta(S.meta); };
     if ($('bExcluirMeta')) $('bExcluirMeta').onclick = async function () {
@@ -1462,82 +1516,110 @@
 
   function htmlProjecao(P, m) {
     const u = P.meses[11];
-    return '<div class="kpis tres">' +
-        '<div class="kpi"><div class="l">Clientes no mês 12</div><div class="v">' + u.ativos + '</div><div class="s">clientes ativos pagando</div></div>' +
-        '<div class="kpi"><div class="l">Receita no mês 12</div><div class="v">' + moeda0(u.receita) + '</div><div class="s">por mês</div></div>' +
-        '<div class="kpi verde"><div class="l">Acumulado em 12 meses</div><div class="v">' + moeda0(u.acum) + '</div><div class="s">resultado depois de custos e impostos</div></div>' +
+    return '<div class="kpis tres metas-cards">' +
+        '<div class="kpi c"><span class="kic">' + ICM.pessoas + '</span><div class="l2">Clientes mês 12</div><div class="v">' + u.ativos + '</div></div>' +
+        '<div class="kpi c"><span class="kic">' + ICM.cifrao + '</span><div class="l2">Receita mês 12</div><div class="v">' + moeda(u.receita) + '</div></div>' +
+        '<div class="kpi c"><span class="kic verde">' + ICM.alta + '</span><div class="l2">Acumulado 12m</div><div class="v ' + (u.acum < 0 ? 'neg' : 'verde') + '">' + moeda(u.acum) + '</div></div>' +
       '</div>' +
-      '<div class="leads-card"><div class="lc-n">' + (P.funil.lead == null ? '—' : P.funil.lead) + '</div><div><div class="l">Leads necessários por mês</div><p>Para fechar <b>' + m.novos_mes + ' cliente' + (m.novos_mes > 1 ? 's' : '') + '/mês</b> com conversão total de <b>' + pctTxt(P.conv) + '</b>, você precisa de <b>' + (P.funil.lead == null ? '—' : P.funil.lead) + ' leads por mês</b>.</p>' +
-        '<div class="lc-funil">' + ETAPAS_META.map(function (e, i) { return '<span>' + e[1] + ' <b>' + (P.funil[e[0]] == null ? '—' : P.funil[e[0]]) + '</b></span>' + (i < 4 ? '<i>→</i>' : ''); }).join('') + '</div></div></div>' +
-      '<div class="bloco"><div class="bloco-cab"><h2>Receita e clientes ativos</h2><div class="legenda"><span class="lg-bar"></span>Receita mensal<span class="lg-lin"></span>Clientes ativos</div></div>' + graficoCombinado(P.meses) + '</div>' +
-      '<div class="bloco"><div class="bloco-cab"><h2>Mês a mês</h2></div><div class="tabela-wrap">' + tabelaProjecao(P) + '</div>' +
-        '<p class="formula">Margem média: <b>' + pctTxt(P.margemMedia) + '</b> · Clientes ativos = novos/mês × mês, até novos/mês × permanência (' + m.permanencia + ' meses) · Resultado = Receita − Custo ferramenta − (Custo fixo + ' + (Number(m.impostos_pct) || 0).toLocaleString('pt-BR') + '% × Receita + Marketing)</p></div>';
+      '<div class="leads-card"><div class="l">Leads necessários por mês</div><div class="lc-n">' + (P.leads == null ? '—' : P.leads + ' leads/mês') + '</div>' +
+        '<p>Para fechar ' + m.novos_mes + ' cliente(s)/mês com conversão de ' + pctTxt(P.tx, P.tx * 100 % 1 ? 1 : 0) + ', você precisa de <b>' + (P.leads == null ? '—' : P.leads + ' leads por mês') + '</b>.</p></div>' +
+      '<div class="bloco"><h2 class="gr-tit">Receita mensal + clientes ativos</h2>' + graficoCombinado(P.meses) +
+        '<div class="legenda c"><span class="lg-bar"></span>Planejamento<span class="lg-lin"></span>Clientes ativos</div></div>' +
+      '<div class="tabela-wrap">' + tabelaProjecao(P) + '</div>' +
+      '<p class="formula">Margem média: <b>' + pctTxt(P.margemMedia) + '</b> · Clientes ativos = novos/mês × mês, até novos/mês × permanência (' + m.permanencia + ' meses) · Resultado = Receita − Custo ferramenta − Outras despesas (custo fixo + ' + (Number(m.impostos_pct) || 0).toLocaleString('pt-BR') + '% de impostos sobre a receita + marketing)</p>';
   }
 
   function tabelaProjecao(P) {
-    return '<table class="tab-proj"><thead><tr><th>Mês</th><th>Clientes</th><th>Receita</th><th>Custo ferramenta</th><th>Outras despesas</th><th>Resultado</th><th>Acumulado</th><th>Margem</th></tr></thead><tbody>' +
+    return '<table class="tab-proj"><thead><tr><th>Mês</th><th>Clientes</th><th>Receita</th><th>Custo ferramenta</th><th><span class="th-info" title="Custo fixo + impostos sobre a receita + marketing">Outras despesas ' + ICM.info + '</span></th><th>Resultado</th><th>Acumulado</th><th>Margem</th></tr></thead><tbody>' +
       P.meses.map(function (x) {
-        return '<tr><td>' + x.mes + '</td><td>' + x.ativos + '</td><td>' + moeda0(x.receita) + '</td><td>' + moeda0(x.ferr) + '</td><td>' + moeda0(x.outras) + '</td>' +
-          '<td class="' + (x.res < 0 ? 'neg' : '') + '">' + moeda0(x.res) + '</td><td class="' + (x.acum < 0 ? 'neg' : 'pos') + '">' + moeda0(x.acum) + '</td><td>' + pctTxt(x.margem, 0) + '</td></tr>';
+        const dica = 'Custo fixo ' + moeda(x.fixo) + ' + Impostos ' + moeda(x.impostos) + ' + Marketing ' + moeda(x.mkt);
+        return '<tr><td>' + x.mes + '</td><td>' + x.ativos + '</td><td>' + moeda(x.receita) + '</td><td class="suave">' + moeda(x.ferr) + '</td>' +
+          '<td><span class="pontilhado" title="' + dica + '">' + moeda(x.outras) + '</span></td>' +
+          '<td class="' + (x.res < 0 ? 'neg' : 'pos') + '">' + moeda(x.res) + '</td><td class="' + (x.acum < 0 ? 'neg' : 'pos') + '">' + moeda(x.acum) + '</td><td>' + pctTxt(x.margem) + '</td></tr>';
       }).join('') + '</tbody></table>';
   }
 
-  function escalaBonita(max) {
-    if (max <= 0) return 1;
-    const pot = Math.pow(10, Math.floor(Math.log10(max))); const n = max / pot;
-    const passo = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
-    return passo * pot;
-  }
   function graficoCombinado(meses) {
-    const W = 760, H = 310, ml = 64, mr = 44, mt = 28, mb = 34;
+    const W = 760, H = 320, ml = 62, mr = 54, mt = 16, mb = 34;
     const iw = W - ml - mr, ih = H - mt - mb;
-    const maxR = escalaBonita(Math.max.apply(null, meses.map(function (x) { return x.receita; })) || 1);
-    const maxC = Math.max(4, Math.ceil(Math.max.apply(null, meses.map(function (x) { return x.ativos; })) / 4) * 4);
-    const bw = iw / 12 * 0.56;
-    const X = function (i) { return ml + iw / 12 * (i + 0.5); };
+    const maxRec = Math.max.apply(null, meses.map(function (x) { return x.receita; })) || 1;
+    const passoR = (function () { const bruto = maxRec / 4; const pot = Math.pow(10, Math.floor(Math.log10(bruto))); const n = bruto / pot; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 3 ? 3 : n <= 5 ? 5 : 10) * pot; })();
+    const maxR = passoR * 4;
+    const maxCli = Math.max.apply(null, meses.map(function (x) { return x.ativos; })) || 1;
+    const passoC = Math.max(1, Math.ceil(maxCli / 4)); const maxC = passoC * 4;
+    const col = iw / 12, bw = col * 0.78;
+    const X = function (i) { return ml + col * (i + 0.5); };
+    const Yc = function (c) { return mt + ih - ih * c / maxC; };
     let g = '';
     for (let k = 0; k <= 4; k++) {
       const y = mt + ih - ih * k / 4;
       g += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y + '" y2="' + y + '" class="gr-grade"/>' +
-        '<text x="' + (ml - 8) + '" y="' + (y + 4) + '" text-anchor="end" class="gr-eixo">' + (maxR * k / 4 >= 1000 ? 'R$ ' + (maxR * k / 4 / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil' : 'R$ ' + Math.round(maxR * k / 4)) + '</text>' +
-        '<text x="' + (W - mr + 8) + '" y="' + (y + 4) + '" class="gr-eixo">' + Math.round(maxC * k / 4) + '</text>';
+        '<text x="' + (ml - 8) + '" y="' + (y + 4) + '" text-anchor="end" class="gr-eixo">' + moedaK(passoR * k) + '</text>' +
+        '<text x="' + (W - mr + 8) + '" y="' + (y + 4) + '" class="gr-eixo">' + passoC * k + '</text>';
     }
+    for (let i = 0; i <= 12; i++) g += '<line x1="' + (ml + col * i) + '" x2="' + (ml + col * i) + '" y1="' + mt + '" y2="' + (mt + ih) + '" class="gr-grade v"/>';
+    g += '<text transform="translate(' + (W - 10) + ',' + (mt + ih / 2) + ') rotate(90)" text-anchor="middle" class="gr-eixo">Clientes</text>';
     meses.forEach(function (x, i) {
       const h = ih * x.receita / maxR;
-      g += '<rect x="' + (X(i) - bw / 2) + '" y="' + (mt + ih - h) + '" width="' + bw + '" height="' + Math.max(0, h) + '" rx="4" class="gr-bar"><title>Mês ' + x.mes + ': ' + moeda0(x.receita) + ' · ' + x.ativos + ' clientes</title></rect>' +
-        '<text x="' + X(i) + '" y="' + (H - 10) + '" text-anchor="middle" class="gr-eixo">M' + x.mes + '</text>';
+      g += '<rect x="' + (X(i) - bw / 2) + '" y="' + (mt + ih - h) + '" width="' + bw + '" height="' + Math.max(0, h) + '" rx="3" class="gr-bar" data-i="' + i + '"/>' +
+        '<text x="' + X(i) + '" y="' + (H - 12) + '" text-anchor="middle" class="gr-eixo">' + x.rotulo + '</text>';
     });
-    const pts = meses.map(function (x, i) { return X(i) + ',' + (mt + ih - ih * x.ativos / maxC); });
-    g += '<polyline points="' + pts.join(' ') + '" class="gr-lin"/>' + meses.map(function (x, i) { return '<circle cx="' + X(i) + '" cy="' + (mt + ih - ih * x.ativos / maxC) + '" r="4" class="gr-pt"><title>Mês ' + x.mes + ': ' + x.ativos + ' clientes</title></circle>'; }).join('');
-    g += '<text x="' + (W - 2) + '" y="' + (mt - 14) + '" text-anchor="end" class="gr-eixo">clientes</text><text x="' + (ml - 8) + '" y="' + (mt - 14) + '" text-anchor="end" class="gr-eixo">receita</text>';
-    return '<svg class="grafico" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Receita mensal em barras e clientes ativos em linha, meses 1 a 12">' + g + '</svg>';
+    g += '<line class="gr-cursor" id="grCursor" x1="0" x2="0" y1="' + mt + '" y2="' + (mt + ih) + '" style="display:none"/>';
+    g += '<polyline points="' + meses.map(function (x, i) { return X(i) + ',' + Yc(x.ativos); }).join(' ') + '" class="gr-lin"/>' +
+      meses.map(function (x, i) { return '<circle cx="' + X(i) + '" cy="' + Yc(x.ativos) + '" r="4.5" class="gr-pt"/>'; }).join('');
+    meses.forEach(function (x, i) { g += '<rect class="gr-hit" x="' + (ml + col * i) + '" y="' + mt + '" width="' + col + '" height="' + ih + '" data-i="' + i + '"/>'; });
+    const dados = JSON.stringify(meses.map(function (x) { return [x.rotulo + ' ' + x.ano, x.receita, x.ativos]; }));
+    return '<div class="gr-box" data-meses=\'' + dados.replace(/'/g, '&#39;') + '\' data-w="' + W + '" data-ml="' + ml + '" data-col="' + col + '"><svg class="grafico" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Receita mensal do planejamento em barras e clientes ativos em linha, nos próximos 12 meses">' + g + '</svg><div class="gr-tip" hidden></div></div>';
+  }
+  function ligarGrafico(raiz) {
+    raiz.querySelectorAll('.gr-box').forEach(function (box) {
+      const dados = JSON.parse(box.dataset.meses); const tip = box.querySelector('.gr-tip'); const svg = box.querySelector('svg');
+      const cursor = box.querySelector('.gr-cursor'); const W = Number(box.dataset.w), ml = Number(box.dataset.ml), col = Number(box.dataset.col);
+      const mostrar = function (i) {
+        const d = dados[i]; const x = ml + col * (i + 0.5);
+        cursor.setAttribute('x1', x); cursor.setAttribute('x2', x); cursor.style.display = '';
+        tip.innerHTML = '<b>' + d[0] + '</b><span class="t-pl">Planejamento: ' + moeda(d[1]) + '</span><span class="t-cl">Clientes ativos: ' + d[2] + '</span>';
+        tip.hidden = false;
+        const esc = svg.getBoundingClientRect().width / W; const px = x * esc;
+        const larg = tip.offsetWidth; const total = box.clientWidth;
+        tip.style.left = Math.max(4, Math.min(total - larg - 4, px + (px > total / 2 ? -larg - 14 : 14))) + 'px';
+      };
+      box.querySelectorAll('.gr-hit').forEach(function (r) {
+        r.addEventListener('mouseenter', function () { mostrar(Number(r.dataset.i)); });
+        r.addEventListener('click', function () { mostrar(Number(r.dataset.i)); });
+      });
+      box.addEventListener('mouseleave', function () { tip.hidden = true; cursor.style.display = 'none'; });
+    });
   }
 
   function htmlAcompanhamento(R0, P) {
-    const meta = P ? P.funil : null;
-    const linhas = ETAPAS_META.map(function (e, i) {
-      const real = R0.funil[e[0]], alvo = meta ? meta[e[0]] : null;
+    const metaEt = { lead: P ? P.leads : null, ganho: P ? P.ganhos : null };
+    const ETS = [['lead', 'Novo lead'], ['reuniao', 'Reunião agendada'], ['diag', 'Diagnóstico'], ['proposta', 'Proposta'], ['ganho', 'Ganho']];
+    const linhas = ETS.map(function (e, i) {
+      const real = R0.funil[e[0]], alvo = metaEt[e[0]] == null ? null : metaEt[e[0]];
       const pct = alvo ? Math.min(100, Math.round(100 * real / alvo)) : 0;
       const bateu = alvo != null && real >= alvo;
-      const convReal = i > 0 ? (R0.funil[ETAPAS_META[i - 1][0]] ? real / R0.funil[ETAPAS_META[i - 1][0]] : null) : null;
-      const convMeta = i > 0 && P ? P.taxas[i - 1] : null;
-      return '<div class="fm-linha' + (bateu ? ' bateu' : '') + '"><div class="fm-nome">' + e[1] + '</div>' +
-        '<div class="fm-barra"><span style="width:' + pct + '%"></span></div>' +
-        '<div class="fm-num"><b>' + real + '</b> / ' + (alvo == null ? '—' : alvo) + '</div>' +
-        '<div class="fm-conv">' + (i > 0 ? 'Conversão <b>' + pctTxt(convReal, 0) + '</b> · meta ' + pctTxt(convMeta, 0) : '') + '</div></div>';
+      const ant = i > 0 ? R0.funil[ETS[i - 1][0]] : null;
+      const convReal = i > 0 ? (ant ? real / ant : null) : null;
+      let conv = i > 0 ? '<b>' + pctTxt(convReal, 0) + '</b> da etapa anterior' : '';
+      if (e[0] === 'ganho') conv = 'Conversão total <b>' + pctTxt(R0.funil.lead ? real / R0.funil.lead : null) + '</b>' + (P ? ' · meta ' + pctTxt(P.tx) : '');
+      return '<div class="fm-linha' + (bateu ? ' bateu' : '') + (alvo == null ? ' sem-meta' : '') + '"><div class="fm-nome">' + e[1] + '</div>' +
+        '<div class="fm-barra"><span style="width:' + (alvo == null ? Math.min(100, Math.round(100 * real / Math.max(1, metaEt.lead || 0, R0.funil.lead))) : pct) + '%"></span></div>' +
+        '<div class="fm-num"><b>' + real + '</b>' + (alvo == null ? '' : ' / ' + alvo) + '</div>' +
+        '<div class="fm-conv">' + conv + '</div></div>';
     }).join('');
     const conv = R0.funil.lead ? R0.funil.ganho / R0.funil.lead : null;
     const cards = [
-      ['Total de leads', R0.funil.lead, meta ? 'meta: ' + meta.lead : ''],
-      ['Conversão total', pctTxt(conv), P ? 'meta: ' + pctTxt(P.conv) : ''],
-      ['Ganhos', R0.funil.ganho, meta ? 'meta: ' + meta.ganho : ''],
+      ['Total de leads', R0.funil.lead, P ? 'meta: ' + P.leads : ''],
+      ['Conversão total', pctTxt(conv), P ? 'meta: ' + pctTxt(P.tx) : ''],
+      ['Ganhos', R0.funil.ganho, P ? 'meta: ' + P.ganhos : ''],
       ['Clientes ativos', R0.ativos, 'no fim do mês'],
       ['Cancelados', R0.cancelados, 'no mês'],
       ['Tempo médio de fechamento', R0.tempo == null ? '—' : Math.round(R0.tempo) + ' dias', 'da entrada ao ganho'],
-      ['Ticket médio dos ganhos', R0.ticket == null ? '—' : moeda0(R0.ticket), 'por mês']
+      ['Ticket médio dos ganhos', R0.ticket == null ? '—' : moeda(R0.ticket), 'por mês']
     ];
     return '<div class="bloco"><div class="bloco-cab"><h2>Funil mensal · Real × Meta</h2>' + (P ? '' : '<span class="suave pequeno">Crie uma meta para comparar</span>') + '</div><div class="fm">' + linhas + '</div>' +
-        '<p class="formula">Reunião agendada = lead que entrou na etapa Diagnóstico no mês · Diagnóstico = reunião marcada como realizada no mês · Proposta e Ganho = leads que entraram nessas etapas no mês.</p></div>' +
+        '<p class="formula">A meta define leads e ganhos do mês. As etapas do meio mostram o realizado: Reunião agendada = lead que entrou em Diagnóstico no CRM · Diagnóstico = reunião marcada como realizada · Proposta e Ganho = leads que entraram nessas etapas no mês.</p></div>' +
       '<div class="kpis sete">' + cards.map(function (c) { return '<div class="kpi"><div class="l">' + c[0] + '</div><div class="v">' + c[1] + '</div><div class="s">' + c[2] + '</div></div>'; }).join('') + '</div>' +
       '<div class="duas iguais"><div><div class="bloco"><div class="bloco-cab"><h2>Funil de vendas</h2><span class="suave pequeno">leads do mês, por etapa atual</span></div>' + barrasH(R0.porEtapa, function (x) { return x.id === 'fechado' ? 'ganho' : x.id === 'perdido' ? 'perdido' : ''; }) + '</div></div>' +
       '<div><div class="bloco"><div class="bloco-cab"><h2>Funil de atendimento</h2><span class="suave pequeno">clientes ativos hoje</span></div>' + barrasH(funilAtendimento(), function () { return 'atend'; }) + '</div></div></div>';
@@ -1551,51 +1633,60 @@
 
   function modalMeta(atualMeta) {
     const editando = !!atualMeta;
-    const m = Object.assign({ nome: 'Meta ' + new Date().getFullYear(), novos_mes: 4, valor_mensal: 597, permanencia: 12, tx_lead_reuniao: 50, tx_reuniao_diag: 80, tx_diag_proposta: 70, tx_proposta_ganho: 40, marketing: '', custo_fixo: 350, impostos_pct: 8, custo_ferramenta: '' }, atualMeta || {});
+    const m = Object.assign({ nome: 'Minha meta', novos_mes: 2, valor_mensal: 597, permanencia: 12, tx_conversao: 10, marketing: '', custo_fixo: '', impostos_pct: '', custo_ferramenta: '' }, atualMeta || {});
+    if (editando && m.tx_conversao == null) { const t = txMeta(m); m.tx_conversao = t ? Math.round(t * 1000) / 10 : 10; }
     const aviso = !editando && S.meta ? '<div class="aviso-meta">Você já tem a meta <b>' + J.esc(S.meta.nome) + '</b> ativa. Ao salvar esta, a anterior será substituída.</div>' : '';
-    const campo = function (k) {
-      const c = META_CAMPOS.find(function (x) { return x[0] === k; });
-      const v = m[k] == null ? '' : String(m[k]).replace('.', ',');
-      return '<label class="campo">' + c[1] + (['marketing', 'custo_ferramenta'].indexOf(k) >= 0 ? ' <small>(opcional)</small>' : '') + '<input type="text" inputmode="' + (c[2] === 'texto' ? 'text' : 'decimal') + '" name="' + k + '" value="' + J.esc(v) + '"' + (['nome', 'novos_mes', 'valor_mensal', 'permanencia', 'tx_lead_reuniao', 'tx_reuniao_diag', 'tx_diag_proposta', 'tx_proposta_ganho'].indexOf(k) >= 0 ? ' required' : '') + '></label>';
+    const cab = function (n, tit) {
+      return '<div class="meta-cab"><div><h2>' + (editando ? 'Editar meta' : 'Nova meta') + '</h2><p class="suave">Etapa ' + n + ' de 3 — ' + tit + '</p></div><button type="button" class="icone" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+        '<div class="passos">' + [1, 2, 3].map(function (k) { return '<span class="' + (k <= n ? 'on' : '') + '"></span>'; }).join('') + '</div>';
     };
-    function passo1() {
-      modalEl.innerHTML = '<div class="modal"><form class="modal-card largo" id="fMeta"><div><div class="eyebrow">' + (editando ? 'Editar meta' : 'Nova meta') + ' · Etapa 1 de 2</div><h2 style="margin-top:10px">Premissas</h2></div>' + aviso +
-        '<div class="grade">' + '<div class="cheio">' + campo('nome') + '</div>' + campo('novos_mes') + campo('valor_mensal') + '<div class="cheio">' + campo('permanencia') + '</div></div>' +
-        '<div class="sub-tit">Taxas de conversão do funil</div><div class="grade">' + campo('tx_lead_reuniao') + campo('tx_reuniao_diag') + campo('tx_diag_proposta') + campo('tx_proposta_ganho') + '</div>' +
-        '<div class="conv-total">Conversão total: <b id="convTot">—</b> <span class="suave">Mercado: 8% a 15%</span></div>' +
-        '<div class="sub-tit">Custos</div><div class="grade">' + campo('custo_fixo') + campo('impostos_pct') + campo('marketing') + campo('custo_ferramenta') + '</div>' +
+    const campo = function (c) {
+      const v = m[c[0]] == null ? '' : String(m[c[0]]).replace('.', ',');
+      return '<label class="campo"><span>' + c[1] + (c[4] ? '' : ' <small>(opcional)</small>') + '</span><input type="text" inputmode="' + (c[2] === 'texto' ? 'text' : 'decimal') + '" name="' + c[0] + '" value="' + J.esc(v) + '"' + (c[4] ? ' required' : '') + '>' +
+        (DICA_CAMPO[c[0]] ? '<small class="dica-campo">' + DICA_CAMPO[c[0]] + '</small>' : '') + '</label>';
+    };
+    const lerForm = function (f, etapa) { META_CAMPOS.filter(function (c) { return c[3] === etapa; }).forEach(function (c) { const v = f[c[0]].value.trim(); m[c[0]] = c[2] === 'texto' ? v : (v === '' ? null : numero(v)); }); };
+    function formEtapa(n) {
+      const tit = n === 1 ? 'projete seus próximos 12 meses.' : 'seus custos para calcular o resultado.';
+      modalEl.innerHTML = '<div class="modal"><form class="modal-card largo meta-modal" id="fMeta">' + cab(n, tit) + (n === 1 ? aviso : '') +
+        '<div class="campos-meta">' + META_CAMPOS.filter(function (c) { return c[3] === n; }).map(campo).join('') + '</div>' +
         '<div class="erro" id="erroMeta" role="alert"></div>' +
-        '<div class="modal-acoes"><button type="button" class="btn ghost" data-fechar>Cancelar</button><button class="btn" type="submit">Revisar projeção <span aria-hidden="true">→</span></button></div></form></div>';
+        '<div class="modal-acoes">' + (n === 2 ? '<button type="button" class="btn ghost" id="bVoltarMeta">← Voltar</button>' : '<button type="button" class="btn ghost" data-fechar>Cancelar</button>') +
+        '<button class="btn" type="submit">Próximo <span aria-hidden="true">→</span></button></div></form></div>';
       ligarModal();
       const f = $('fMeta');
-      const ler = function () { const o = {}; META_CAMPOS.forEach(function (c) { const v = f[c[0]].value.trim(); o[c[0]] = c[2] === 'texto' ? v : (v === '' ? null : numero(v)); }); return o; };
-      const atualizaConv = function () { const o = ler(); const t = [o.tx_lead_reuniao, o.tx_reuniao_diag, o.tx_diag_proposta, o.tx_proposta_ganho]; $('convTot').textContent = t.every(function (x) { return x > 0; }) ? pctTxt(t.reduce(function (a, b) { return a * b / 100; }, 100) / 100) : '—'; };
-      f.addEventListener('input', atualizaConv); atualizaConv();
+      if (n === 2) $('bVoltarMeta').onclick = function () { lerForm(f, 2); formEtapa(1); };
+      f.querySelector('input').focus();
       f.onsubmit = function (e) {
-        e.preventDefault(); const o = ler();
-        const erro = !o.nome ? 'Dê um nome à meta.' : !(o.novos_mes >= 1) || o.novos_mes % 1 ? 'Novos clientes por mês precisa ser um número inteiro a partir de 1.' :
-          !(o.valor_mensal > 0) ? 'Informe o valor mensal do planejamento.' : !(o.permanencia >= 1) || o.permanencia % 1 ? 'Permanência precisa ser um número inteiro de meses.' :
-          [o.tx_lead_reuniao, o.tx_reuniao_diag, o.tx_diag_proposta, o.tx_proposta_ganho].some(function (x) { return !(x > 0 && x <= 100); }) ? 'As taxas de conversão precisam estar entre 0,1% e 100%.' :
-          (o.impostos_pct != null && (o.impostos_pct < 0 || o.impostos_pct > 100)) ? 'Impostos precisa estar entre 0% e 100%.' : '';
+        e.preventDefault(); lerForm(f, n);
+        let erro = '';
+        if (n === 1) {
+          erro = !m.nome ? 'Dê um nome à meta.' : !(m.novos_mes >= 1) || m.novos_mes % 1 ? 'Novos clientes por mês precisa ser um número inteiro a partir de 1.' :
+            !(m.valor_mensal > 0) ? 'Informe o valor mensal do planejamento.' : !(m.permanencia >= 1) || m.permanencia % 1 ? 'A permanência precisa ser um número inteiro de meses.' :
+            !(m.tx_conversao > 0 && m.tx_conversao <= 100) ? 'A taxa de conversão precisa estar entre 0,1% e 100%.' : (m.marketing != null && m.marketing < 0) ? 'O marketing não pode ser negativo.' : '';
+        } else {
+          erro = [m.custo_fixo, m.custo_ferramenta].some(function (x) { return x != null && x < 0; }) ? 'Os custos não podem ser negativos.' :
+            (m.impostos_pct != null && (m.impostos_pct < 0 || m.impostos_pct > 100)) ? 'Impostos precisa estar entre 0% e 100%.' : '';
+        }
         if (erro) { $('erroMeta').textContent = erro; return; }
-        ['marketing', 'custo_fixo', 'impostos_pct', 'custo_ferramenta'].forEach(function (k) { if (o[k] == null) o[k] = 0; });
-        Object.assign(m, o); passo2();
+        if (n === 1) formEtapa(2); else revisao();
       };
     }
-    function passo2() {
-      const P = projetar(m);
-      modalEl.innerHTML = '<div class="modal"><div class="modal-card largo"><div><div class="eyebrow">' + (editando ? 'Editar meta' : 'Nova meta') + ' · Etapa 2 de 2</div><h2 style="margin-top:10px">Revisão: ' + J.esc(m.nome) + '</h2></div>' + aviso +
+    function revisao() {
+      ['marketing', 'custo_fixo', 'impostos_pct', 'custo_ferramenta'].forEach(function (k) { if (m[k] == null || m[k] === '') m[k] = 0; });
+      const P = projetar(Object.assign({}, m, editando ? {} : { created_at: null }));
+      modalEl.innerHTML = '<div class="modal"><div class="modal-card largo meta-modal">' + cab(3, 'confira a projeção de "' + J.esc(m.nome) + '".') + aviso +
         htmlProjecao(P, m) +
         '<div class="modal-acoes"><button type="button" class="btn ghost" id="bVoltarMeta">← Voltar</button><button class="btn gold" id="bSalvarMeta">Salvar Meta</button></div></div></div>';
-      ligarModal();
-      $('bVoltarMeta').onclick = passo1;
+      ligarModal(); ligarGrafico(modalEl);
+      $('bVoltarMeta').onclick = function () { formEtapa(2); };
       $('bSalvarMeta').onclick = async function () {
         this.disabled = true;
         try { await api.salvarMeta(m, !editando); await api.carregar(); modalEl.innerHTML = ''; toast(editando ? 'Meta atualizada.' : 'Meta salva.'); telaMetas(); }
         catch (e) { this.disabled = false; toast('Não foi possível salvar: ' + (e.message || e)); }
       };
     }
-    passo1();
+    formEtapa(1);
   }
 
   // ==========================================================
